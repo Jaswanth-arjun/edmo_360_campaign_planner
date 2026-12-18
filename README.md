@@ -318,7 +318,75 @@ Config files are committed, but **no deployment has been performed** and no live
 
 Build the client and run the API with `SERVE_CLIENT=true` (it serves `client/dist` with SPA fallback). Useful for Railway or any host with a persistent volume; set `DATABASE_URL` to a path on that volume.
 
-### 3. AWS App Runner / Docker (single-origin prototype)
+### 3. AWS EC2 (persistent EBS SQLite + Nginx + Let's Encrypt HTTPS)
+
+Deployment files live in [`deploy/ec2/`](deploy/ec2/):
+
+- [`deploy/ec2/setup-ec2.sh`](deploy/ec2/setup-ec2.sh) — one-time Ubuntu 24.04 LTS setup (Node 22, Nginx, Certbot, 2 GB swap, `/var/lib/edmo` EBS storage, initial migration + idempotent demo seed, daily backup cron).
+- [`deploy/ec2/deploy.sh`](deploy/ec2/deploy.sh) — safe repeat deploy (takes a pre-deploy SQLite backup, pulls `main`, rebuilds, runs `prisma migrate deploy`, restarts `systemd` without re-seeding or resetting data).
+- [`deploy/ec2/edmo360.service`](deploy/ec2/edmo360.service) — `systemd` unit keeping Express + built SPA running on `127.0.0.1:4000` (`SERVE_CLIENT=true`).
+- [`deploy/ec2/nginx.conf`](deploy/ec2/nginx.conf) — reverse proxy on ports `80`/`443`.
+- [`deploy/ec2/backup-db.sh`](deploy/ec2/backup-db.sh) — online `sqlite3 .backup` to `/var/backups/edmo/` (14-day retention).
+
+#### Step A: Check AWS Free Tier / Free Plan Eligibility First
+
+Do **not** assume `t3.micro` or EBS is free on your account:
+
+1. Open **AWS Console → Billing and Cost Management → Free Tier** (and **Credits**).
+2. Verify which EC2 instance type (`t3.micro` or `t2.micro`) and EBS `gp3` storage quota your account is eligible for in your chosen region.
+3. Avoid paid add-ons: no RDS, no ALB/Load Balancer, and no NAT Gateway.
+
+#### Step B: Launch the EC2 Instance (AWS Console)
+
+1. Go to **EC2 → Instances → Launch instances**.
+2. **Name**: `edmo-360-planner`.
+3. **AMI**: **Ubuntu Server 24.04 LTS (HVM)**.
+4. **Instance type**: Select your Free Tier–verified instance (e.g. `t3.micro` or `t2.micro`).
+5. **Key pair**: Create or select an `.pem` key pair and keep it in a safe local folder (never commit `.pem` files).
+6. **Network settings → Security Group**:
+   - **SSH (`22`)**: **My IP** only (never `0.0.0.0/0`).
+   - **HTTP (`80`)**: `0.0.0.0/0` (needed for Let's Encrypt & HTTP→HTTPS redirect).
+   - **HTTPS (`443`)**: `0.0.0.0/0`.
+   - Do **not** open port `4000` publicly.
+7. **Storage**: `20 GB gp3` EBS root volume (persists across reboots/deploys).
+8. Launch the instance and note its **Public IPv4 address**.
+
+#### Step C: Point a Domain or Free Subdomain (for Let's Encrypt HTTPS)
+
+For a clean HTTPS URL without browser certificate warnings, point a domain (or a free subdomain such as DuckDNS) `A` record to your EC2 **Public IPv4 address** (e.g. `edmo360.duckdns.org`).
+
+#### Step D: Connect via PowerShell & Run Setup
+
+From Windows PowerShell (replace the key path and EC2 IP):
+
+```powershell
+ssh -i "$env:USERPROFILE\Downloads\edmo-ec2.pem" ubuntu@<EC2_PUBLIC_IP>
+```
+
+On the EC2 instance:
+
+```bash
+sudo mkdir -p /opt/edmo360
+sudo chown ubuntu:ubuntu /opt/edmo360
+git clone https://github.com/Jaswanth-arjun/edmo_360_campaign_planner.git /opt/edmo360
+cd /opt/edmo360
+sudo bash deploy/ec2/setup-ec2.sh <YOUR_DOMAIN>
+sudo certbot --nginx -d <YOUR_DOMAIN>
+```
+
+Verify the live deployment:
+
+```bash
+curl -fsS https://<YOUR_DOMAIN>/api/health
+```
+
+Future updates (without touching `/var/lib/edmo/edmo.db`):
+
+```bash
+cd /opt/edmo360 && sudo bash deploy/ec2/deploy.sh
+```
+
+### 4. AWS App Runner / Docker (single-origin prototype)
 
 `apprunner.yaml` and `Dockerfile` run the API + built React SPA from a single origin on port `8080`, automatically applying Prisma migrations and seeding the demo users on startup.
 

@@ -6,12 +6,14 @@ dist/
 build/
 *.tsbuildinfo
 
-# Environment files (never commit real secrets)
+# Environment files & private keys (never commit real secrets)
 .env
 .env.local
 .env.*.local
 server/.env
 client/.env
+*.pem
+*.key
 
 # SQLite databases (local dev + tests)
 *.db
