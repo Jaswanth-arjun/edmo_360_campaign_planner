@@ -1,0 +1,235 @@
+// EDMO 360 — Campaign Planner data model
+// SQLite does not support native enums in Prisma, so status/role/channel values
+// are stored as strings and validated against shared constants at the API edge.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions        Session[]
+  campaigns       Campaign[]     @relation("CampaignCreator")
+  plansApproved   CampaignPlan[] @relation("PlanApprover")
+  assetsApproved  Asset[]        @relation("AssetApprover")
+  assetVersions   AssetVersion[] @relation("VersionAuthor")
+  approvals       Approval[]
+  launches        Launch[]
+  auditLogs       AuditLog[]
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+  revokedAt DateTime?
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Campaign {
+  id             String    @id @default(cuid())
+  title          String
+  status         String    @default("DRAFT")
+  createdById    String
+  createdBy      User      @relation("CampaignCreator", fields: [createdById], references: [id])
+  planApprovedAt DateTime?
+  launchedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  brief           EventBrief?
+  recommendations Recommendation[]
+  plan            CampaignPlan?
+  assets          Asset[]
+  launch          Launch?
+  approvals       Approval[]
+  auditLogs       AuditLog[]
+  registrations   Registration[]
+
+  @@index([status])
+  @@index([updatedAt])
+}
+
+model EventBrief {
+  id                String   @id @default(cuid())
+  campaignId        String   @unique
+  campaign          Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  eventType         String
+  program           String
+  eventTitle        String
+  eventDate         String
+  eventTime         String
+  targetAudience    String
+  registrationGoal  Int
+  paidBudgetCents   Int
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Recommendation {
+  id                       String   @id @default(cuid())
+  campaignId               String
+  campaign                 Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  channel                  String
+  name                     String
+  targetAudience           String
+  rationale                String
+  suggestedBudgetCents     Int
+  allocatedBudgetCents     Int      @default(0)
+  costPerRegistrationCents Int
+  estimatedRegistrations   Int      @default(0)
+  isSelected               Boolean  @default(true)
+  sortOrder                Int      @default(0)
+  launchedAt               DateTime?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  assets Asset[]
+
+  @@unique([campaignId, channel])
+  @@index([campaignId])
+}
+
+model CampaignPlan {
+  id                     String   @id @default(cuid())
+  campaignId             String   @unique
+  campaign               Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  approvedById           String?
+  approvedBy             User?    @relation("PlanApprover", fields: [approvedById], references: [id])
+  totalAllocatedCents    Int
+  estimatedRegistrations Int
+  registrationGoal       Int
+  snapshotJson           String
+  approvedAt             DateTime @default(now())
+}
+
+model Asset {
+  id               String        @id @default(cuid())
+  campaignId       String
+  campaign         Campaign      @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  recommendationId String?
+  recommendation   Recommendation? @relation(fields: [recommendationId], references: [id], onDelete: Cascade)
+  type             String
+  channel          String?
+  title            String
+  contentJson      String
+  status           String        @default("DRAFT")
+  version          Int           @default(1)
+  validationJson   String?
+  validationPassed Boolean?
+  validatedAt      DateTime?
+  approvedAt       DateTime?
+  approvedById     String?
+  approvedBy       User?         @relation("AssetApprover", fields: [approvedById], references: [id])
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  versions     AssetVersion[]
+  approvals    Approval[]
+  registrations Registration[]
+
+  @@unique([campaignId, recommendationId, type])
+  @@index([campaignId])
+  @@index([status])
+}
+
+model AssetVersion {
+  id               String   @id @default(cuid())
+  assetId          String
+  asset            Asset    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  version          Int
+  contentJson      String
+  changeType       String
+  source           String
+  changeNote       String?
+  validationJson   String?
+  validationPassed Boolean?
+  createdById      String?
+  createdBy        User?    @relation("VersionAuthor", fields: [createdById], references: [id])
+  createdAt        DateTime @default(now())
+
+  @@unique([assetId, version])
+  @@index([assetId])
+}
+
+model Approval {
+  id           String    @id @default(cuid())
+  campaignId   String
+  campaign     Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  assetId      String?
+  asset        Asset?    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  type         String
+  approvedById String
+  approvedBy   User      @relation(fields: [approvedById], references: [id])
+  note         String?
+  createdAt    DateTime  @default(now())
+
+  @@index([campaignId])
+  @@index([assetId])
+}
+
+model Launch {
+  id                     String   @id @default(cuid())
+  campaignId             String   @unique
+  campaign               Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  launchedById           String
+  launchedBy             User     @relation(fields: [launchedById], references: [id])
+  simulated              Boolean  @default(true)
+  channelsJson           String
+  totalAllocatedCents    Int
+  estimatedRegistrations Int
+  launchedAt             DateTime @default(now())
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userRole     String?
+  campaignId   String?
+  campaign     Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  entityType   String?
+  entityId     String?
+  action       String
+  details      String
+  metadataJson String?
+  createdAt    DateTime @default(now())
+
+  @@index([action])
+  @@index([campaignId])
+  @@index([createdAt])
+}
+
+model Registration {
+  id              String   @id @default(cuid())
+  campaignId      String
+  campaign        Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  formAssetId     String?
+  formAsset       Asset?   @relation(fields: [formAssetId], references: [id], onDelete: SetNull)
+  fullName        String
+  email           String
+  phone           String?
+  programInterest String?
+  consentGiven    Boolean  @default(true)
+  source          String   @default("PREVIEW")
+  createdAt       DateTime @default(now())
+
+  @@index([campaignId])
+}

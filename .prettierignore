@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+server/prisma/*.db
+server/prisma/*.db-*
+*.md
+package-lock.json

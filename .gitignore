@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+build/
+*.tsbuildinfo
+
+# Environment files (never commit real secrets)
+.env
+.env.local
+.env.*.local
+server/.env
+client/.env
+
+# SQLite databases (local dev + tests)
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+server/prisma/*.db
+server/prisma/*.db-*
+server/prisma/migrations/dev.db*
+
+# Logs & coverage
+logs/
+*.log
+npm-debug.log*
+coverage/
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# EDMO 360 — Campaign Planner API (Render Blueprint)
+#
+# Deploys the Express/Prisma API with a persistent disk so the SQLite database
+# survives restarts and deploys. Nothing here is executed automatically: create
+# a Blueprint from this repository in the Render dashboard and fill in the
+# values marked "sync: false".
+#
+# The web client is deployed separately (see vercel.json + README "Deployment").
+# ---------------------------------------------------------------------------
+services:
+  - type: web
+    name: edmo-360-api
+    runtime: node
+    plan: starter # a paid instance type is required for persistent disks
+    region: oregon
+    branch: main
+    buildCommand: npm ci --include=dev && npm run prisma:generate -w server && npm run build -w server
+    # Migrations run on every boot (idempotent) before the API starts.
+    startCommand: npm run db:deploy -w server && node server/dist/index.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: edmo-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Absolute path on the mounted disk — never an ephemeral container path.
+      - key: DATABASE_URL
+        value: file:/var/data/edmo.db
+      # The API serves JSON only; the SPA is hosted on Vercel.
+      - key: SERVE_CLIENT
+        value: 'false'
+      # Cookies are cross-site (Vercel origin -> Render origin), so they must be
+      # Secure + SameSite=None. Requires HTTPS, which Render provides.
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: SESSION_TTL_DAYS
+        value: '7'
+      # Set to the deployed frontend origin, e.g. https://edmo-360.vercel.app
+      - key: CORS_ORIGIN
+        sync: false
+      # Offline, deterministic generation (no API key required).
+      - key: GENERATION_PROVIDER
+        value: template
+      # Optional: switch to an OpenAI-compatible provider.
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.openai.com/v1
+      - key: LLM_FALLBACK_TO_TEMPLATE
+        value: 'true'
