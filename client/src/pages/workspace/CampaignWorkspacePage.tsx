@@ -84,10 +84,8 @@ export function CampaignWorkspacePage() {
     return (
       <div className="space-y-6">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.1em] text-ink-500">
-            Campaign workspace
-          </p>
-          <h1 className="mt-1.5 text-[26px] font-semibold tracking-[-0.02em] text-ink-950">
+          <p className="text-[12.5px] font-medium text-copper-600">Campaign workspace</p>
+          <h1 className="mt-1 text-[25px] font-semibold tracking-[-0.022em] text-ink-950">
             Loading campaign…
           </h1>
         </div>
@@ -102,10 +100,8 @@ export function CampaignWorkspacePage() {
     return (
       <div className="space-y-6">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.1em] text-ink-500">
-            Campaign workspace
-          </p>
-          <h1 className="mt-1.5 text-[26px] font-semibold tracking-[-0.02em] text-ink-950">
+          <p className="text-[12.5px] font-medium text-copper-600">Campaign workspace</p>
+          <h1 className="mt-1 text-[25px] font-semibold tracking-[-0.022em] text-ink-950">
             Campaign unavailable
           </h1>
         </div>
@@ -183,9 +179,9 @@ export function CampaignWorkspacePage() {
         </div>
       </div>
 
-      <Card className="p-2">
+      <Card className="p-1.5">
         <nav aria-label="Campaign stages" className="grid grid-cols-2 gap-1 lg:grid-cols-4">
-          {steps.map((step, index) => {
+          {steps.map((step) => {
             const Icon = step.icon;
             return (
               <NavLink
@@ -193,10 +189,10 @@ export function CampaignWorkspacePage() {
                 to={step.to}
                 className={({ isActive }) =>
                   cx(
-                    'group relative flex items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40',
+                    'group relative flex items-center gap-3 rounded-[10px] border px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40',
                     isActive
-                      ? 'border-brand-600/50 bg-brand-50/80'
-                      : 'border-transparent hover:border-line hover:bg-canvas/70',
+                      ? 'border-brand-200 bg-brand-50'
+                      : 'border-transparent hover:bg-canvas',
                   )
                 }
               >
@@ -204,12 +200,12 @@ export function CampaignWorkspacePage() {
                   <>
                     <span
                       className={cx(
-                        'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-[12px] font-semibold',
+                        'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
                         step.done
-                          ? 'border-[#B7DCC7] bg-signal-greenSoft text-signal-green'
+                          ? 'bg-signal-greenSoft text-signal-green'
                           : isActive
-                            ? 'border-brand-600 bg-brand-700 text-white'
-                            : 'border-line bg-canvas text-ink-600',
+                            ? 'bg-brand-700 text-white'
+                            : 'bg-ink-100 text-ink-500',
                       )}
                       aria-hidden="true"
                     >
@@ -218,14 +214,11 @@ export function CampaignWorkspacePage() {
                     <span className="min-w-0 flex-1">
                       <span
                         className={cx(
-                          'flex items-center gap-1.5 text-[13px] font-semibold',
+                          'block truncate text-[13px] font-semibold',
                           isActive ? 'text-brand-900' : 'text-ink-900',
                         )}
                       >
-                        <span className="font-mono text-[10.5px] font-medium text-ink-400">
-                          0{index + 1}
-                        </span>
-                        <span className="truncate">{step.label}</span>
+                        {step.label}
                       </span>
                       <span className="mt-0.5 block truncate text-[11.5px] text-ink-500">
                         {step.hint}

@@ -10,23 +10,23 @@ import { apiRequest, getErrorMessage } from '@/lib/api';
 const NEXT_STEPS = [
   {
     icon: Sparkles,
-    title: 'Recommendations generate instantly',
-    copy: 'From your brief, EDMO 360 proposes 4–6 contextual campaigns with a rationale and allocation for each — all within your paid budget.',
+    title: 'We suggest channels',
+    copy: 'You get 4–6 channel ideas with a budget split inside your paid budget.',
   },
   {
     icon: Wallet,
-    title: 'You shape the plan',
-    copy: 'Toggle campaigns on or off and fine-tune every budget. Totals, remaining budget and registration projections update live.',
+    title: 'You adjust the plan',
+    copy: 'Switch channels on or off and change any budget. Totals update as you type.',
   },
   {
     icon: ListChecks,
-    title: 'Approve once, then review creative',
-    copy: 'Approving the plan locks selections and generates channel ad copy, a landing page and a registration form.',
+    title: 'Approve once',
+    copy: 'Approval locks the plan and writes the ad copy, landing page and form.',
   },
   {
     icon: ShieldCheck,
-    title: 'Validate before a simulated launch',
-    copy: 'Every asset must pass policy validation and be approved individually before the launch simulation can run.',
+    title: 'Review, then launch',
+    copy: 'Each asset needs approval before the simulated launch can run.',
   },
 ];
 
@@ -69,8 +69,8 @@ export function NewCampaignPage() {
     <div className="space-y-6">
       <PageHeader
         eyebrow="Campaign Planner"
-        title="Plan a new campaign"
-        description="Describe your admissions event in three short steps. We’ll turn the brief into a budgeted, channel-by-channel campaign plan."
+        title="New campaign"
+        description="Tell us about the event. We’ll turn it into a channel plan and budget."
         actions={
           <Link
             to="/campaigns"
@@ -82,7 +82,7 @@ export function NewCampaignPage() {
         }
       />
 
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_312px]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_304px]">
         <BriefForm
           mode="create"
           defaultValues={NEW_BRIEF_DEFAULTS}
@@ -92,22 +92,22 @@ export function NewCampaignPage() {
           onCancel={() => navigate('/campaigns')}
         />
 
-        <aside className="space-y-4 xl:sticky xl:top-[84px]">
+        <aside className="min-w-0 space-y-4 xl:sticky xl:top-[72px]">
           <Card className="p-5">
-            <h2 className="text-[14px] font-semibold text-ink-950">What happens next</h2>
+            <h2 className="text-[14px] font-semibold text-ink-950">How it works</h2>
             <ol className="mt-4 space-y-4">
-              {NEXT_STEPS.map((step, index) => {
+              {NEXT_STEPS.map((step) => {
                 const Icon = step.icon;
                 return (
                   <li key={step.title} className="flex gap-3">
-                    <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-800">
-                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700"
+                      aria-hidden="true"
+                    >
+                      <Icon className="h-3.5 w-3.5" />
                     </span>
                     <div className="min-w-0">
                       <p className="text-[13px] font-semibold leading-5 text-ink-900">
-                        <span className="mr-1.5 font-mono text-[11px] font-medium text-ink-400">
-                          0{index + 1}
-                        </span>
                         {step.title}
                       </p>
                       <p className="mt-0.5 text-xs leading-5 text-ink-600">{step.copy}</p>
@@ -118,16 +118,13 @@ export function NewCampaignPage() {
             </ol>
           </Card>
 
-          <Card className="border-copper-100 bg-copper-50/60 p-5">
-            <h2 className="text-[13px] font-semibold text-ink-900">
-              Planning assumptions, not promises
-            </h2>
-            <p className="mt-1.5 text-xs leading-5 text-ink-600">
-              Registration projections use documented cost-per-registration assumptions for paid
-              channels and a non-paid reach model for organic social. They are illustrative figures
-              for this simulated workspace — not guarantees of advertising performance.
-            </p>
-          </Card>
+          <p className="px-1 text-xs leading-5 text-ink-500">
+            Registration estimates are planning assumptions, not guarantees. You can review them in{' '}
+            <Link to="/settings" className="font-medium text-brand-700 hover:text-brand-900">
+              Settings
+            </Link>
+            .
+          </p>
         </aside>
       </div>
     </div>

@@ -170,9 +170,8 @@ export function StudioPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Creative Studio"
         title="Creative Studio"
-        description="Every ad copy, landing page and registration form generated across your campaigns — open one to edit, validate and approve it in its campaign workspace."
+        description="All creative across your campaigns. Open an asset to edit, check and approve it."
         actions={
           <Link to="/planner">
             <Button icon={<Plus className="h-4 w-4" aria-hidden="true" />}>New campaign</Button>
@@ -218,7 +217,7 @@ export function StudioPage() {
                   <Palette className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </div>
-              <p className="mt-2 font-mono text-[28px] font-medium leading-none tracking-[-0.03em] text-ink-950">
+              <p className="mt-3 text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink-950 tabular-nums">
                 {counts.ALL}
               </p>
               <p className="mt-2 text-xs leading-5 text-ink-500">
@@ -232,7 +231,7 @@ export function StudioPage() {
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </div>
-              <p className="mt-2 font-mono text-[28px] font-medium leading-none tracking-[-0.03em] text-ink-950">
+              <p className="mt-3 text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink-950 tabular-nums">
                 {counts.DRAFT}
               </p>
               <p className="mt-2 text-xs leading-5 text-ink-500">
@@ -246,7 +245,7 @@ export function StudioPage() {
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </div>
-              <p className="mt-2 font-mono text-[28px] font-medium leading-none tracking-[-0.03em] text-ink-950">
+              <p className="mt-3 text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink-950 tabular-nums">
                 {counts.APPROVED}
               </p>
               <p className="mt-2 text-xs leading-5 text-ink-500">
@@ -270,7 +269,7 @@ export function StudioPage() {
                     aria-pressed={active}
                     onClick={() => setFilter(entry.value)}
                     className={cx(
-                      'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40',
+                      'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40',
                       active
                         ? 'border-brand-700 bg-brand-700 text-white shadow-card'
                         : 'border-line bg-surface text-ink-700 hover:border-line-strong hover:text-ink-900',
@@ -366,26 +365,26 @@ export function StudioPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[940px] text-left">
                     <thead>
-                      <tr className="border-b border-line bg-canvas/50 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500">
-                        <th scope="col" className="px-5 py-2.5">
+                      <tr className="border-b border-line text-[11.5px] font-medium text-ink-500">
+                        <th scope="col" className="px-5 py-2.5 font-medium">
                           Asset
                         </th>
-                        <th scope="col" className="px-3 py-2.5">
+                        <th scope="col" className="px-3 py-2.5 font-medium">
                           Campaign
                         </th>
-                        <th scope="col" className="px-3 py-2.5">
+                        <th scope="col" className="px-3 py-2.5 font-medium">
                           Type &amp; channel
                         </th>
-                        <th scope="col" className="px-3 py-2.5">
+                        <th scope="col" className="px-3 py-2.5 font-medium">
                           Approval
                         </th>
-                        <th scope="col" className="px-3 py-2.5">
+                        <th scope="col" className="px-3 py-2.5 font-medium">
                           Validation
                         </th>
-                        <th scope="col" className="px-3 py-2.5">
+                        <th scope="col" className="px-3 py-2.5 font-medium">
                           Updated
                         </th>
-                        <th scope="col" className="px-5 py-2.5 text-right">
+                        <th scope="col" className="px-5 py-2.5 text-right font-medium">
                           <span className="sr-only">Open</span>
                         </th>
                       </tr>
@@ -546,8 +545,8 @@ export function StudioPage() {
           )}
 
           <p className="text-xs leading-5 text-ink-500">
-            Creative Studio is a library view across campaigns. Editing, version history, validation
-            and approval happen inside each campaign&apos;s Creative assets stage.
+            Editing, version history and approvals happen inside each campaign&apos;s Creative
+            assets stage.
           </p>
         </>
       )}

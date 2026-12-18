@@ -145,9 +145,8 @@ export function ActivityPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Operations"
         title="Activity Log"
-        description="An append-only audit trail of every campaign action in the workspace — who did what, on which campaign, and when."
+        description="A full record of what happened in the workspace: who did what, on which campaign, and when."
         actions={
           <Button
             variant="secondary"
@@ -214,9 +213,7 @@ export function ActivityPage() {
 
         {hasFilters ? (
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500">
-              Filtered by
-            </span>
+            <span className="text-[11.5px] font-medium text-ink-500">Filtered by</span>
             {action ? (
               <button
                 type="button"
@@ -243,9 +240,6 @@ export function ActivityPage() {
                 <X className="h-3 w-3 shrink-0 text-ink-400" aria-hidden="true" />
               </button>
             ) : null}
-            <span className="text-[11px] text-ink-400">
-              Filters are stored in the URL, so this view can be bookmarked or shared.
-            </span>
           </div>
         ) : null}
       </Card>
@@ -319,17 +313,17 @@ export function ActivityPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[900px] text-left">
                     <thead>
-                      <tr className="border-b border-line bg-canvas/50 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500">
-                        <th scope="col" className="px-5 py-2.5">
+                      <tr className="border-b border-line text-[11.5px] font-medium text-ink-500">
+                        <th scope="col" className="px-5 py-2.5 font-medium">
                           Event
                         </th>
-                        <th scope="col" className="px-3 py-2.5">
+                        <th scope="col" className="px-3 py-2.5 font-medium">
                           User
                         </th>
-                        <th scope="col" className="px-3 py-2.5">
+                        <th scope="col" className="px-3 py-2.5 font-medium">
                           Campaign
                         </th>
-                        <th scope="col" className="px-5 py-2.5 text-right">
+                        <th scope="col" className="px-5 py-2.5 text-right font-medium">
                           When
                         </th>
                       </tr>
@@ -559,11 +553,10 @@ export function ActivityPage() {
           <History className="h-4 w-4" />
         </span>
         <div className="min-w-0">
-          <p className="text-[13px] font-semibold text-ink-900">Append-only by design</p>
+          <p className="text-[13px] font-semibold text-ink-900">Read-only history</p>
           <p className="mt-1 max-w-3xl text-xs leading-5 text-ink-600">
-            Each entry records the acting user and role, the action, the campaign it belongs to,
-            structured details and a timestamp. EDMO 360 exposes no API to modify or delete audit
-            records, so this history cannot be rewritten from the app.
+            Each entry stores the user, action, campaign, details and time. There is no way to edit
+            or delete entries from the app.
           </p>
         </div>
         <Badge tone="neutral" className="w-fit shrink-0 sm:ml-auto">

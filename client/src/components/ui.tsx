@@ -30,9 +30,9 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    'bg-brand-700 text-white shadow-card hover:bg-brand-800 active:bg-brand-900 border border-brand-800/40',
+    'bg-brand-700 text-white shadow-card hover:bg-brand-800 active:bg-brand-900 border border-transparent',
   secondary:
-    'bg-surface text-ink-800 border border-line-strong shadow-card hover:bg-ink-100/60 hover:border-ink-300 active:bg-ink-100',
+    'bg-surface text-ink-800 border border-line-strong shadow-card hover:bg-canvas hover:border-ink-300 active:bg-ink-100',
   ghost: 'bg-transparent text-ink-700 hover:bg-ink-100/70 hover:text-ink-900',
   danger: 'bg-signal-red text-white border border-[#8F1B12] hover:bg-[#9B1E14] shadow-card',
   subtle: 'bg-brand-50 text-brand-800 border border-brand-100 hover:bg-brand-100',
@@ -73,7 +73,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled || loading}
       className={cx(
         'inline-flex shrink-0 items-center justify-center whitespace-nowrap font-medium transition-colors duration-150',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
         'disabled:cursor-not-allowed disabled:opacity-50',
         BUTTON_SIZES[size],
         BUTTON_VARIANTS[variant],
@@ -129,7 +129,7 @@ export function Badge({
   return (
     <span
       className={cx(
-        'inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-[11.5px] font-medium leading-4',
+        'inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-medium leading-4',
         tones[tone],
         className,
       )}
@@ -284,17 +284,19 @@ export function PageHeader({
   actions?: ReactNode;
   className?: string;
 }) {
+  const redundantEyebrow =
+    typeof eyebrow === 'string' && typeof title === 'string'
+      ? eyebrow.trim().toLowerCase() === title.trim().toLowerCase()
+      : false;
   return (
     <div
       className={cx('flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between', className)}
     >
       <div className="min-w-0">
-        {eyebrow ? (
-          <div className="mb-1.5 text-xs font-medium uppercase tracking-[0.1em] text-ink-500">
-            {eyebrow}
-          </div>
+        {eyebrow && !redundantEyebrow ? (
+          <div className="mb-1 text-[12.5px] font-medium text-copper-600">{eyebrow}</div>
         ) : null}
-        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.02em] text-ink-950 sm:text-[28px]">
+        <h1 className="text-[24px] font-semibold leading-tight tracking-[-0.022em] text-ink-950 sm:text-[27px]">
           {title}
         </h1>
         {description ? (
@@ -351,7 +353,7 @@ export function ProgressBar({
 /* ------------------------------------------------------------------ */
 
 const controlBase =
-  'w-full rounded-lg border bg-surface text-sm text-ink-900 placeholder:text-ink-400 shadow-card transition-colors ' +
+  'w-full min-w-0 rounded-[10px] border bg-surface text-sm text-ink-900 placeholder:text-ink-400 shadow-card transition-colors ' +
   'focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-ink-100/50 disabled:text-ink-500';
 
 function controlBorder(invalid?: boolean): string {
@@ -832,11 +834,11 @@ export function Notice({
   action?: ReactNode;
 }) {
   const tones = {
-    info: 'border-signal-blue/20 bg-signal-blueSoft/60 text-signal-blue',
-    warning: 'border-[#E8C58F] bg-signal-amberSoft/70 text-signal-amber',
-    error: 'border-[#EDB9B2] bg-signal-redSoft/80 text-signal-red',
-    success: 'border-[#B7DCC7] bg-signal-greenSoft/70 text-signal-green',
-    neutral: 'border-line bg-canvas text-ink-600',
+    info: 'border-[#D5E2F1] bg-[#F3F7FB] text-signal-blue',
+    warning: 'border-[#EEDFC2] bg-[#FCF7EC] text-signal-amber',
+    error: 'border-[#F0D2CD] bg-[#FCF1EF] text-signal-red',
+    success: 'border-[#CBE3D4] bg-[#F2F8F4] text-signal-green',
+    neutral: 'border-line bg-canvas/70 text-ink-600',
   } as const;
   const defaultIcons = {
     info: <Info className="h-4 w-4" aria-hidden="true" />,
@@ -848,7 +850,7 @@ export function Notice({
   return (
     <div
       className={cx(
-        'flex items-start gap-3 rounded-lg border px-3.5 py-3 text-[13px] leading-5',
+        'flex items-start gap-3 rounded-xl border px-4 py-3 text-[13px] leading-5',
         tones[tone],
         className,
       )}

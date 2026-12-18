@@ -166,64 +166,44 @@ function LaunchSuccess({ campaign }: { campaign: CampaignDto }) {
   return (
     <div className="space-y-5">
       <Card className="overflow-hidden">
-        <div className="relative overflow-hidden bg-brand-900 px-6 py-8 text-white sm:px-9 sm:py-10">
-          <div
-            className="dot-grid pointer-events-none absolute inset-0 opacity-70"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -right-24 -top-28 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle_at_center,rgba(184,106,52,0.4),transparent_62%)]"
-            aria-hidden="true"
-          />
-          <div className="relative">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E7B48A]">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Simulated launch complete
-            </span>
-            <h2 className="editorial mt-4 max-w-2xl text-[32px] font-medium leading-[1.1] tracking-[-0.012em] sm:text-[40px]">
-              Your campaign is live in simulation.
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-brand-50/75">
-              EDMO 360 recorded the launch, locked the approved creative and wrote the audit trail.
-              This is a simulation only —{' '}
-              <span className="font-medium text-brand-50">
-                no real advertising platforms were contacted
-              </span>
-              , no ads are running and no messages were sent.
-            </p>
-            <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[13px]">
-              <div>
-                <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-brand-50/50">
-                  Launched
-                </dt>
-                <dd className="mt-0.5 font-medium text-white">
-                  {formatDateTime(launch.launchedAt)}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-brand-50/50">
-                  Launched by
-                </dt>
-                <dd className="mt-0.5 font-medium text-white">
-                  {launch.launchedBy?.name ?? 'Marketing user'}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-brand-50/50">
-                  Campaign
-                </dt>
-                <dd className="mt-0.5 max-w-md break-words font-medium text-white">
-                  {campaign.title}
-                </dd>
-              </div>
-            </dl>
-          </div>
+        <div className="bg-brand-800 px-6 py-8 text-white sm:px-9 sm:py-10">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11.5px] font-medium text-[#F0D3BA]">
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+            Simulated launch complete
+          </span>
+          <h2 className="mt-4 max-w-2xl text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[30px]">
+            Your campaign is live in simulation.
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-brand-50/75">
+            EDMO 360 recorded the launch, locked the approved creative and wrote the audit trail.
+            This is a simulation only —{' '}
+            <span className="font-medium text-brand-50">no real ad platforms were contacted</span>,
+            no ads are running and no messages were sent.
+          </p>
+          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[13px]">
+            <div>
+              <dt className="text-[11.5px] text-brand-50/50">Launched</dt>
+              <dd className="mt-0.5 font-medium text-white">{formatDateTime(launch.launchedAt)}</dd>
+            </div>
+            <div>
+              <dt className="text-[11.5px] text-brand-50/50">Launched by</dt>
+              <dd className="mt-0.5 font-medium text-white">
+                {launch.launchedBy?.name ?? 'Marketing user'}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11.5px] text-brand-50/50">Campaign</dt>
+              <dd className="mt-0.5 max-w-md break-words font-medium text-white">
+                {campaign.title}
+              </dd>
+            </div>
+          </dl>
         </div>
 
         <dl className="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <div className="px-6 py-5 sm:px-7">
             <dt className="text-xs font-medium text-ink-500">Campaigns launched</dt>
-            <dd className="mt-1 font-mono text-[28px] font-medium leading-none tracking-[-0.02em] text-ink-950">
+            <dd className="mt-1 text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink-950 tabular-nums">
               {formatNumber(launch.channels.length)}
             </dd>
             <p className="mt-2 text-xs leading-5 text-ink-500">
@@ -232,7 +212,7 @@ function LaunchSuccess({ campaign }: { campaign: CampaignDto }) {
           </div>
           <div className="px-6 py-5 sm:px-7">
             <dt className="text-xs font-medium text-ink-500">Total allocated budget</dt>
-            <dd className="mt-1 font-mono text-[28px] font-medium leading-none tracking-[-0.02em] text-ink-950">
+            <dd className="mt-1 text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink-950 tabular-nums">
               {formatCurrency(launch.totalAllocatedCents)}
             </dd>
             <p className="mt-2 text-xs leading-5 text-ink-500">
@@ -242,7 +222,7 @@ function LaunchSuccess({ campaign }: { campaign: CampaignDto }) {
           </div>
           <div className="px-6 py-5 sm:px-7">
             <dt className="text-xs font-medium text-ink-500">Estimated registrations</dt>
-            <dd className="mt-1 font-mono text-[28px] font-medium leading-none tracking-[-0.02em] text-ink-950">
+            <dd className="mt-1 text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink-950 tabular-nums">
               {formatNumber(launch.estimatedRegistrations)}
             </dd>
             <p className="mt-2 text-xs leading-5 text-ink-500">
@@ -253,7 +233,7 @@ function LaunchSuccess({ campaign }: { campaign: CampaignDto }) {
         </dl>
       </Card>
 
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <Card className="overflow-hidden">
           <div className="flex flex-wrap items-start justify-between gap-2 border-b border-line px-4 py-4 sm:px-5">
             <div>
@@ -304,9 +284,7 @@ function LaunchSuccess({ campaign }: { campaign: CampaignDto }) {
                   </div>
                   <dl className="mt-3 grid grid-cols-2 gap-3 rounded-lg border border-line bg-canvas/60 p-3 text-xs sm:ml-[52px] sm:grid-cols-2">
                     <div>
-                      <dt className="font-medium uppercase tracking-[0.08em] text-ink-500">
-                        Allocated budget
-                      </dt>
+                      <dt className="font-medium text-ink-500">Allocated budget</dt>
                       <dd className="mt-1 font-mono text-[13px] font-medium text-ink-950">
                         {isPaidChannel(entry.channel)
                           ? formatCurrency(entry.allocatedBudgetCents)
@@ -314,9 +292,7 @@ function LaunchSuccess({ campaign }: { campaign: CampaignDto }) {
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-medium uppercase tracking-[0.08em] text-ink-500">
-                        Est. registrations
-                      </dt>
+                      <dt className="font-medium text-ink-500">Est. registrations</dt>
                       <dd className="mt-1 font-mono text-[13px] font-medium text-ink-950">
                         {formatNumber(entry.estimatedRegistrations)}
                       </dd>
@@ -328,7 +304,7 @@ function LaunchSuccess({ campaign }: { campaign: CampaignDto }) {
           )}
         </Card>
 
-        <aside className="space-y-4 xl:sticky xl:top-[84px]">
+        <aside className="min-w-0 space-y-4 xl:sticky xl:top-[72px]">
           <Card className="p-5">
             <h3 className="text-[14px] font-semibold text-ink-950">Launch record</h3>
             <dl className="mt-3 space-y-2.5 text-[13px]">
@@ -498,9 +474,8 @@ export function LaunchTab() {
             Launch simulation
           </h2>
           <p className="mt-1 max-w-2xl text-[13px] leading-6 text-ink-600">
-            Launch runs only after the plan is approved, every required asset is approved and all
-            validation checks pass. You will confirm an explicit summary before anything is marked
-            live.
+            Launch runs after the plan is approved, every asset is approved and validation passes.
+            You confirm a summary before anything is recorded.
           </p>
         </div>
         <Badge tone="amber" className="w-fit shrink-0">
@@ -515,7 +490,7 @@ export function LaunchTab() {
         only. No ads run, no budgets are spent and no messages are sent.
       </Notice>
 
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_330px]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_330px]">
         <div className="min-w-0 space-y-4">
           {/* Readiness checklist */}
           <Card className="overflow-hidden">
@@ -536,7 +511,7 @@ export function LaunchTab() {
             <ul className="divide-y divide-line">
               <ReadinessItem
                 done={readiness.planApproved}
-                title="1. Plan approved"
+                title="Plan approved"
                 detail={checklistDetail}
                 action={
                   <Link
@@ -550,7 +525,7 @@ export function LaunchTab() {
 
               <ReadinessItem
                 done={readiness.assetsGenerated}
-                title="2. Creative generated for every selected campaign"
+                title="Creative generated for each channel"
                 detail={
                   readiness.assetsGenerated
                     ? `All ${requiredCount} required assets exist: ad copy for each selected channel, one landing page and one registration form.`
@@ -569,7 +544,7 @@ export function LaunchTab() {
 
               <ReadinessItem
                 done={approvalComplete}
-                title="3. Every required asset approved"
+                title="All assets approved"
                 detail={
                   approvalComplete
                     ? `${readiness.approvedAssetCount} of ${readiness.requiredAssetCount || requiredCount} required assets are approved.`
@@ -603,7 +578,7 @@ export function LaunchTab() {
 
               <ReadinessItem
                 done={validationComplete}
-                title="4. All validation checks passing"
+                title="Validation passing"
                 detail={
                   validationComplete
                     ? 'No blocking validation errors on any required asset. The API re-validates every asset again at launch.'
@@ -696,20 +671,16 @@ export function LaunchTab() {
                     </div>
                     <dl className="flex shrink-0 gap-5 text-xs sm:pl-4">
                       <div>
-                        <dt className="font-medium uppercase tracking-[0.08em] text-ink-500">
-                          Budget
-                        </dt>
-                        <dd className="mt-0.5 font-mono text-[13px] font-medium text-ink-950">
+                        <dt className="font-medium text-ink-500">Budget</dt>
+                        <dd className="mt-0.5 text-[13px] font-semibold text-ink-950 tabular-nums">
                           {isPaidChannel(rec.channel)
                             ? formatCurrency(rec.allocatedBudgetCents)
                             : 'No paid budget'}
                         </dd>
                       </div>
                       <div className="text-right">
-                        <dt className="font-medium uppercase tracking-[0.08em] text-ink-500">
-                          Est. regs
-                        </dt>
-                        <dd className="mt-0.5 font-mono text-[13px] font-medium text-ink-950">
+                        <dt className="font-medium text-ink-500">Est. regs</dt>
+                        <dd className="mt-0.5 text-[13px] font-semibold text-ink-950 tabular-nums">
                           {formatNumber(rec.estimatedRegistrations)}
                         </dd>
                       </div>
@@ -725,7 +696,7 @@ export function LaunchTab() {
                   {selectedRecs.length} selected campaign{selectedRecs.length === 1 ? '' : 's'} ·{' '}
                   {formatCurrency(selectedBudgetCents)} allocated
                 </span>
-                <span className="font-mono text-[12.5px] text-ink-800">
+                <span className="text-[12.5px] font-medium text-ink-800 tabular-nums">
                   ≈ {formatNumber(selectedEstimate)} estimated registrations
                 </span>
               </div>
@@ -799,7 +770,7 @@ export function LaunchTab() {
         </div>
 
         {/* Launch sidebar */}
-        <aside className="space-y-4 xl:sticky xl:top-[84px]">
+        <aside className="min-w-0 space-y-4 xl:sticky xl:top-[72px]">
           <Card className="overflow-hidden">
             <div
               className={cx(
@@ -972,7 +943,7 @@ export function LaunchTab() {
           </Notice>
 
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-500">
+            <p className="text-[11.5px] font-medium text-ink-500">
               Campaigns going live ({selectedRecs.length})
             </p>
             <ul className="mt-2 divide-y divide-line rounded-lg border border-line">
@@ -1006,9 +977,7 @@ export function LaunchTab() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-lg border border-line bg-canvas/60 p-3.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-500">
-                Budget &amp; projection
-              </p>
+              <p className="text-[11.5px] font-medium text-ink-500">Budget &amp; projection</p>
               <dl className="mt-2 space-y-1.5 text-[13px]">
                 <div className="flex items-center justify-between gap-3">
                   <dt className="text-ink-600">Total allocated</dt>
@@ -1038,7 +1007,7 @@ export function LaunchTab() {
             </div>
 
             <div className="rounded-lg border border-line bg-canvas/60 p-3.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-500">
+              <p className="text-[11.5px] font-medium text-ink-500">
                 Assets approved ({approvedAssets.length} of {requiredCount})
               </p>
               <ul className="mt-2 space-y-1.5">

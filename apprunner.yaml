@@ -15,19 +15,18 @@ run:
     - name: NODE_ENV
       value: production
     - name: PORT
-      value: "8080"
+      value: '8080'
     - name: SERVE_CLIENT
-      value: "true"
+      value: 'true'
     - name: DATABASE_URL
       value: file:/tmp/edmo-data/edmo.db
     - name: COOKIE_SECURE
-      value: "true"
+      value: 'true'
     - name: COOKIE_SAME_SITE
       value: lax
     - name: SESSION_TTL_DAYS
-      value: "7"
+      value: '7'
     - name: GENERATION_PROVIDER
       value: template
     - name: LLM_FALLBACK_TO_TEMPLATE
-      value: "true"
-
+      value: 'true'

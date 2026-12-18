@@ -95,16 +95,16 @@ function PlanningAssumptions() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-ink-950">
+        <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-ink-950">
           Planning assumptions
         </h2>
         <p className="mt-1 max-w-2xl text-[13px] leading-6 text-ink-600">
-          The documented cost-per-registration model behind every budget estimate. Values are served
-          by the API, so the interface never hard-codes an assumption.
+          How EDMO 360 estimates registrations from your budget. Values come from the API, so
+          nothing is hard-coded here.
         </p>
       </div>
 
-      <Notice tone="info" title="Illustrative planning figures, not promises">
+      <Notice tone="info" title="Illustrative figures, not promises">
         {assumptions.disclaimer}
       </Notice>
 
@@ -120,7 +120,7 @@ function PlanningAssumptions() {
             <div>
               <h3 className="text-[14.5px] font-semibold text-ink-950">Paid channel assumptions</h3>
               <p className="mt-0.5 max-w-xl text-xs leading-5 text-ink-600">
-                Estimated registrations = floor(allocated budget ÷ cost per registration). These are
+                Estimated registrations = budget ÷ cost per registration, rounded down. These are
                 planning assumptions, not media rates.
               </p>
             </div>
@@ -135,17 +135,17 @@ function PlanningAssumptions() {
         <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[780px] text-left">
             <thead>
-              <tr className="border-b border-line bg-canvas/50 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500">
-                <th scope="col" className="px-5 py-2.5">
+              <tr className="border-b border-line text-[11.5px] font-medium text-ink-500">
+                <th scope="col" className="px-5 py-2.5 font-medium">
                   Channel
                 </th>
-                <th scope="col" className="px-3 py-2.5">
+                <th scope="col" className="px-3 py-2.5 font-medium">
                   Cost per registration
                 </th>
-                <th scope="col" className="px-3 py-2.5">
+                <th scope="col" className="px-3 py-2.5 font-medium">
                   Est. regs. per $1,000
                 </th>
-                <th scope="col" className="px-5 py-2.5">
+                <th scope="col" className="px-5 py-2.5 font-medium">
                   Assumption notes
                 </th>
               </tr>
@@ -172,10 +172,10 @@ function PlanningAssumptions() {
                         </div>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[12.5px] text-ink-900">
+                    <td className="whitespace-nowrap px-3 py-3.5 text-[12.5px] text-ink-900 tabular-nums">
                       {formatCurrency(row.costPerRegistrationCents, true)}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3.5 font-mono text-[12.5px] text-ink-900">
+                    <td className="whitespace-nowrap px-3 py-3.5 text-[12.5px] text-ink-900 tabular-nums">
                       {formatNumber(row.perThousand)}
                     </td>
                     <td className="max-w-[340px] px-5 py-3.5 text-xs leading-5 text-ink-600">
@@ -209,18 +209,16 @@ function PlanningAssumptions() {
                     <p className="mt-0.5 text-[11.5px] text-ink-500">{row.placement}</p>
                     <dl className="mt-2.5 grid grid-cols-2 gap-2">
                       <div className="rounded-lg border border-line bg-canvas/60 px-2.5 py-2">
-                        <dt className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-500">
+                        <dt className="text-[11px] font-medium text-ink-500">
                           Cost / registration
                         </dt>
-                        <dd className="mt-0.5 font-mono text-[12.5px] text-ink-900">
+                        <dd className="mt-0.5 text-[12.5px] text-ink-900 tabular-nums">
                           {formatCurrency(row.costPerRegistrationCents, true)}
                         </dd>
                       </div>
                       <div className="rounded-lg border border-line bg-canvas/60 px-2.5 py-2">
-                        <dt className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-500">
-                          Per $1,000
-                        </dt>
-                        <dd className="mt-0.5 font-mono text-[12.5px] text-ink-900">
+                        <dt className="text-[11px] font-medium text-ink-500">Per $1,000</dt>
+                        <dd className="mt-0.5 text-[12.5px] text-ink-900 tabular-nums">
                           {formatNumber(row.perThousand)} regs.
                         </dd>
                       </div>
@@ -247,10 +245,10 @@ function PlanningAssumptions() {
               <OrganicIcon className="h-4 w-4" />
             </span>
             <div>
-              <h3 className="text-[14.5px] font-semibold text-ink-950">Organic Social model</h3>
+              <h3 className="text-[14.5px] font-semibold text-ink-950">Organic social model</h3>
               <p className="mt-0.5 max-w-xl text-xs leading-5 text-ink-600">
-                A documented non-paid estimate used whenever Organic Social is selected. It consumes
-                no paid budget.
+                A non-paid reach estimate used whenever Organic Social is selected. It uses no paid
+                budget.
               </p>
             </div>
           </div>
@@ -259,37 +257,29 @@ function PlanningAssumptions() {
 
         <dl className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
           <div className="px-4 py-4">
-            <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
-              Assumed reach
-            </dt>
-            <dd className="mt-1 font-mono text-lg font-medium text-ink-950">
+            <dt className="text-[11.5px] font-medium text-ink-500">Assumed reach</dt>
+            <dd className="mt-1 text-lg font-semibold text-ink-950 tabular-nums">
               {formatNumber(organic.assumedReach)}
             </dd>
             <p className="mt-0.5 text-[11px] text-ink-500">impressions</p>
           </div>
           <div className="px-4 py-4">
-            <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
-              Click-through rate
-            </dt>
-            <dd className="mt-1 font-mono text-lg font-medium text-ink-950">
+            <dt className="text-[11.5px] font-medium text-ink-500">Click-through rate</dt>
+            <dd className="mt-1 text-lg font-semibold text-ink-950 tabular-nums">
               {organic.clickThroughRatePct}%
             </dd>
             <p className="mt-0.5 text-[11px] text-ink-500">of assumed reach</p>
           </div>
           <div className="px-4 py-4">
-            <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
-              Registration rate
-            </dt>
-            <dd className="mt-1 font-mono text-lg font-medium text-ink-950">
+            <dt className="text-[11.5px] font-medium text-ink-500">Registration rate</dt>
+            <dd className="mt-1 text-lg font-semibold text-ink-950 tabular-nums">
               {organic.registrationRatePct}%
             </dd>
             <p className="mt-0.5 text-[11px] text-ink-500">of clicks</p>
           </div>
           <div className="px-4 py-4">
-            <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
-              Est. registrations
-            </dt>
-            <dd className="mt-1 font-mono text-lg font-medium text-ink-950">
+            <dt className="text-[11.5px] font-medium text-ink-500">Est. registrations</dt>
+            <dd className="mt-1 text-lg font-semibold text-ink-950 tabular-nums">
               {formatNumber(organic.estimatedRegistrations)}
             </dd>
             <p className="mt-0.5 text-[11px] text-ink-500">per campaign</p>
@@ -315,8 +305,7 @@ function PlanningAssumptions() {
                 Creative generation provider
               </h3>
               <p className="mt-0.5 max-w-xl text-xs leading-5 text-ink-600">
-                Every generated asset goes through the same validation engine, whichever provider
-                produced it.
+                Every asset goes through the same validation, whichever provider produced it.
               </p>
             </div>
           </div>
@@ -374,18 +363,17 @@ function PlanningAssumptions() {
             <div className="rounded-lg border border-line bg-canvas/60 p-3.5">
               <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink-900">
                 <Sparkles className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
-                TemplateGenerator
+                Template generator
               </p>
               <p className="mt-1 text-xs leading-5 text-ink-600">
-                Always available and fully offline. Deterministic output built from the brief, the
-                selected channel and the planning assumptions — no API key or network access
-                required.
+                Always available offline. Builds predictable copy from the brief, channel and
+                planning assumptions. No API key needed.
               </p>
             </div>
             <div className="rounded-lg border border-line bg-canvas/60 p-3.5">
               <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink-900">
                 <Wand2 className="h-3.5 w-3.5 text-copper-600" aria-hidden="true" />
-                LLMGenerator
+                LLM generator
               </p>
               <p className="mt-1 text-xs leading-5 text-ink-600">
                 Optional. Enable with{' '}
@@ -397,11 +385,11 @@ function PlanningAssumptions() {
                   LLM_API_KEY
                 </code>{' '}
                 and{' '}
-                <code className="rounded bg-white/70 px-1 py-0.5 font-mono text-[11px] text-ink-800">
+                <code className="rounded bg-white/60 px-1 py-0.5 font-mono text-[11px] text-ink-800">
                   LLM_MODEL
                 </code>
-                . Its output is validated by the same rules, and failures fall back to the template
-                when LLM_FALLBACK_TO_TEMPLATE is enabled.
+                . Its output goes through the same validation and falls back to the template when
+                LLM_FALLBACK_TO_TEMPLATE is enabled.
               </p>
             </div>
           </div>
@@ -415,12 +403,11 @@ function AdvisorPlanningNotice() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-ink-950">
+        <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-ink-950">
           Workspace settings
         </h2>
         <p className="mt-1 max-w-2xl text-[13px] leading-6 text-ink-600">
-          EDMO 360 separates admissions advising from campaign management, and that boundary is
-          enforced by the API.
+          Planning assumptions and creative settings belong to Marketing accounts.
         </p>
       </div>
 
@@ -435,12 +422,11 @@ function AdvisorPlanningNotice() {
           <div className="min-w-0">
             <Badge tone="copper">{ROLE_LABELS.ADMISSIONS_ADVISOR}</Badge>
             <h3 className="mt-3 text-[16px] font-semibold tracking-[-0.01em] text-ink-950">
-              Planning assumptions are Marketing-only
+              Planning assumptions are for Marketing accounts
             </h3>
             <p className="mt-1.5 text-[13px] leading-6 text-ink-600">
-              The cost-per-registration model, organic estimation method and creative generation
-              configuration belong to the Marketing campaign workspace. Your account never requests
-              those endpoints, so nothing on this page was loaded from the planning API.
+              Cost-per-registration rates, organic estimates and creative settings belong to the
+              Marketing campaign workspace, so nothing extra is loaded on this page.
             </p>
             <Link
               to="/"
@@ -459,9 +445,8 @@ function AdvisorPlanningNotice() {
           Simulation-only workspace
         </h3>
         <p className="mt-2 text-xs leading-5 text-ink-600">
-          Launches are recorded in EDMO 360 only. No advertising platforms, CRM or email systems are
-          connected, and all campaign estimates are illustrative planning assumptions rather than
-          guarantees.
+          Launches are recorded in EDMO 360 only. No ad platforms, CRM or email systems are
+          connected, and all estimates are planning figures, not guarantees.
         </p>
       </Card>
     </div>
@@ -495,53 +480,48 @@ export function SettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Settings"
         title="Settings"
         description={
           isMarketing
-            ? 'Your account, the workspace planning assumptions and the creative generation configuration.'
-            : 'Your account and the workspace access attached to your role.'
+            ? 'Your account, workspace assumptions and creative settings.'
+            : 'Your account and what your role can access.'
         }
       />
 
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
         <div className="space-y-5">
-          <Card className="overflow-hidden">
-            <div className="relative h-20 overflow-hidden bg-brand-900">
-              <div
-                className="dot-grid pointer-events-none absolute inset-0 opacity-70"
-                aria-hidden="true"
-              />
-            </div>
-            <div className="px-5 pb-5">
-              <div className="-mt-8 flex items-end justify-between gap-3">
-                <span className="flex h-16 w-16 items-center justify-center rounded-2xl border-4 border-surface bg-brand-50 text-lg font-semibold text-brand-800 shadow-card">
-                  {initials(user.name)}
-                </span>
-                <Badge tone={isMarketing ? 'brand' : 'copper'}>{ROLE_LABELS[user.role]}</Badge>
+          <Card className="p-5">
+            <div className="flex items-start gap-3.5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[15px] font-semibold text-brand-800">
+                {initials(user.name)}
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="truncate text-[16px] font-semibold tracking-[-0.01em] text-ink-950">
+                  {user.name}
+                </h2>
+                <p className="mt-0.5 truncate text-[13px] text-ink-600" title={user.email}>
+                  {user.email}
+                </p>
               </div>
-              <h2 className="mt-3 text-[18px] font-semibold tracking-[-0.01em] text-ink-950">
-                {user.name}
-              </h2>
-              <p className="break-all text-sm text-ink-600">{user.email}</p>
-
-              <dl className="mt-4 space-y-2.5 border-t border-line pt-4 text-[13px]">
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-ink-600">Account role</dt>
-                  <dd className="font-medium text-ink-900">{ROLE_LABELS[user.role]}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-ink-600">Member since</dt>
-                  <dd className="text-ink-900">{formatDateOnly(user.createdAt)}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-ink-600">Session expires</dt>
-                  <dd className="text-right text-xs text-ink-900">
-                    {formatDateTime(session.expiresAt)}
-                  </dd>
-                </div>
-              </dl>
+              <Badge tone={isMarketing ? 'brand' : 'copper'}>{ROLE_LABELS[user.role]}</Badge>
             </div>
+
+            <dl className="mt-4 space-y-2.5 border-t border-line pt-4 text-[13px]">
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-ink-600">Account role</dt>
+                <dd className="font-medium text-ink-900">{ROLE_LABELS[user.role]}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-ink-600">Member since</dt>
+                <dd className="text-ink-900">{formatDateOnly(user.createdAt)}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-ink-600">Session expires</dt>
+                <dd className="text-right text-xs text-ink-900">
+                  {formatDateTime(session.expiresAt)}
+                </dd>
+              </div>
+            </dl>
           </Card>
 
           <Card className="p-5">
@@ -551,8 +531,8 @@ export function SettingsPage() {
             </h2>
             <p className="mt-2 text-[13px] leading-6 text-ink-600">
               {isMarketing
-                ? 'You can create briefs, shape plans and budgets, generate and approve creative, run simulated launches and review the activity log.'
-                : 'You can review the Overview and manage your profile. Campaign planning, budgets, creative approvals, launch simulation and the activity log are restricted to Marketing accounts by the API.'}
+                ? 'You can plan campaigns, approve creative, run simulated launches and read the activity log.'
+                : 'You can review the overview and manage your profile. Campaign tools are restricted to Marketing accounts.'}
             </p>
             <ul className="mt-3 space-y-2 text-xs leading-5 text-ink-600">
               <li className="flex items-start gap-2">
@@ -560,21 +540,21 @@ export function SettingsPage() {
                   className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600"
                   aria-hidden="true"
                 />
-                Sessions use a revocable, httpOnly cookie backed by the database.
+                Signing in uses a secure session cookie.
               </li>
               <li className="flex items-start gap-2">
                 <span
                   className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600"
                   aria-hidden="true"
                 />
-                Role permissions are enforced by the API, not only hidden in the interface.
+                Role permissions are enforced by the server.
               </li>
               <li className="flex items-start gap-2">
                 <span
                   className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600"
                   aria-hidden="true"
                 />
-                Signing out revokes this session immediately on the server.
+                Signing out ends this session right away.
               </li>
             </ul>
             <Button

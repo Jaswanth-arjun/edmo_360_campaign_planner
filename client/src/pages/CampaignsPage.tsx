@@ -100,9 +100,8 @@ export function CampaignsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Campaigns"
         title="Campaigns"
-        description="Every admissions campaign in your workspace, from first brief to simulated launch."
+        description="Every campaign, from first brief to simulated launch."
         actions={
           <Link to="/planner">
             <Button icon={<Plus className="h-4 w-4" aria-hidden="true" />}>New campaign</Button>
@@ -155,7 +154,7 @@ export function CampaignsPage() {
                     aria-pressed={active}
                     onClick={() => setStatus(filter.value)}
                     className={cx(
-                      'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40',
+                      'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40',
                       active
                         ? 'border-brand-700 bg-brand-700 text-white shadow-card'
                         : 'border-line bg-surface text-ink-700 hover:border-line-strong hover:text-ink-900',
@@ -227,23 +226,23 @@ export function CampaignsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[900px] text-left">
                     <thead>
-                      <tr className="border-b border-line bg-canvas/50 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500">
-                        <th scope="col" className="px-5 py-2.5">
+                      <tr className="border-b border-line text-[11.5px] font-medium text-ink-500">
+                        <th scope="col" className="px-5 py-2.5 font-medium">
                           Campaign
                         </th>
-                        <th scope="col" className="px-3 py-2.5">
+                        <th scope="col" className="px-3 py-2.5 font-medium">
                           Status
                         </th>
-                        <th scope="col" className="px-3 py-2.5">
+                        <th scope="col" className="px-3 py-2.5 font-medium">
                           Paid budget
                         </th>
-                        <th scope="col" className="px-3 py-2.5">
+                        <th scope="col" className="px-3 py-2.5 font-medium">
                           Projection
                         </th>
-                        <th scope="col" className="px-3 py-2.5">
+                        <th scope="col" className="px-3 py-2.5 font-medium">
                           Assets
                         </th>
-                        <th scope="col" className="px-5 py-2.5 text-right">
+                        <th scope="col" className="px-5 py-2.5 text-right font-medium">
                           Updated
                         </th>
                       </tr>

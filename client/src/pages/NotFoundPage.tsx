@@ -12,16 +12,13 @@ export function AccessRestricted() {
             <ShieldAlert className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-copper-600">
-              Access restricted
-            </p>
-            <h1 className="mt-1.5 text-[22px] font-semibold tracking-[-0.015em] text-ink-950">
-              This workspace is limited to Marketing accounts
+            <p className="text-[12.5px] font-medium text-copper-600">Access restricted</p>
+            <h1 className="mt-1 text-[22px] font-semibold tracking-[-0.015em] text-ink-950">
+              This page is for Marketing accounts
             </h1>
             <p className="mt-2 text-sm leading-6 text-ink-600">
-              Your Admissions Advisor account can review the Overview and manage Settings. Campaign
-              planning, budgets, creative approvals, launch simulation and the activity log are
-              restricted by the API to the Marketing role, so nothing on this page was loaded.
+              Your Admissions Advisor account can use the Overview and Settings. Campaign planning,
+              creative, launch tools and the activity log are for Marketing accounts.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <Link to="/">
@@ -47,10 +44,8 @@ export function NotFoundPage() {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-canvas text-ink-600">
           <Compass className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-500">
-          Error 404
-        </p>
-        <h1 className="mt-1.5 text-[24px] font-semibold tracking-[-0.02em] text-ink-950">
+        <p className="mt-5 text-[12.5px] font-medium text-copper-600">Page not found</p>
+        <h1 className="mt-1 text-[24px] font-semibold tracking-[-0.02em] text-ink-950">
           We couldn’t find that page
         </h1>
         <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-ink-600">

@@ -53,24 +53,18 @@ const OPERATIONS_NAV: NavItem[] = [
 function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#E0A06C] to-[#B86A34] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-copper-500">
         <span className="editorial text-[19px] font-semibold leading-none text-brand-950">E</span>
-        <span
-          className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border border-brand-900 bg-[#F5E3D2]"
-          aria-hidden="true"
-        />
-      </div>
+      </span>
       {!compact ? (
         <div className="leading-tight">
           <div className="flex items-center gap-1.5">
-            <span className="text-[15px] font-semibold tracking-[0.16em] text-white">EDMO</span>
-            <span className="rounded-[4px] bg-copper-500 px-1.5 py-[1px] text-[10px] font-bold tracking-[0.08em] text-white">
+            <span className="text-[15px] font-semibold tracking-[0.15em] text-white">EDMO</span>
+            <span className="rounded bg-white/10 px-1.5 py-px text-[10px] font-semibold leading-4 text-[#F0D3BA]">
               360
             </span>
           </div>
-          <div className="mt-0.5 text-[11px] font-medium tracking-wide text-brand-100/65">
-            Campaign Planner
-          </div>
+          <div className="mt-0.5 text-[11.5px] text-brand-100/55">Campaign Planner</div>
         </div>
       ) : null}
     </div>
@@ -84,8 +78,7 @@ function SidebarContent({
   isMarketing: boolean;
   onNavigate?: () => void;
 }) {
-  const sectionTitle =
-    'px-3 pb-1.5 pt-4 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand-100/45';
+  const sectionTitle = 'px-2.5 pb-1.5 pt-5 text-[11px] font-medium text-brand-100/40';
   const renderItem = (item: NavItem) => {
     const Icon = item.icon;
     return (
@@ -96,11 +89,11 @@ function SidebarContent({
         onClick={onNavigate}
         className={({ isActive }) =>
           cx(
-            'group relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors duration-150',
+            'group relative flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13.5px] font-medium transition-colors duration-150',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper-500/70',
             isActive
-              ? 'bg-white/[0.11] text-white'
-              : 'text-brand-50/70 hover:bg-white/[0.06] hover:text-white',
+              ? 'bg-white/[0.09] text-white'
+              : 'text-brand-50/65 hover:bg-white/[0.05] hover:text-white',
           )
         }
       >
@@ -114,8 +107,8 @@ function SidebarContent({
             ) : null}
             <Icon
               className={cx(
-                'h-[17px] w-[17px] shrink-0',
-                isActive ? 'text-[#E7B48A]' : 'text-brand-100/55 group-hover:text-brand-100',
+                'h-4 w-4 shrink-0',
+                isActive ? 'text-[#E7B48A]' : 'text-brand-100/50 group-hover:text-brand-100',
               )}
               aria-hidden="true"
             />
@@ -131,23 +124,23 @@ function SidebarContent({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center justify-between px-5 pb-4 pt-5">
+      <div className="flex h-16 items-center px-5">
         <BrandMark />
       </div>
 
-      <div className="mx-4 mb-1 flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-white/[0.045] px-3 py-2.5">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white/10 text-[11px] font-semibold tracking-wide text-[#F0D3BA]">
+      <div className="mx-3 flex items-center gap-2.5 rounded-[10px] border border-white/[0.07] bg-white/[0.04] px-3 py-2.5">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.08] text-[11px] font-semibold tracking-wide text-[#F0D3BA]">
           CU
         </span>
         <div className="min-w-0 leading-tight">
-          <p className="truncate text-[12.5px] font-medium text-white">Connected University</p>
-          <p className="truncate text-[11px] text-brand-100/55">
+          <p className="truncate text-[13px] font-medium text-white">Connected University</p>
+          <p className="mt-0.5 truncate text-[11.5px] text-brand-100/50">
             {isMarketing ? 'Marketing workspace' : 'Admissions workspace'}
           </p>
         </div>
       </div>
 
-      <nav className="scrollbar-slim flex-1 overflow-y-auto px-3 pb-4" aria-label="Primary">
+      <nav className="scrollbar-slim mt-1 flex-1 overflow-y-auto px-3 pb-4" aria-label="Primary">
         <div className={sectionTitle}>Workspace</div>
         <div className="space-y-0.5">{workspaceItems.map(renderItem)}</div>
         {operationsItems.length > 0 ? (
@@ -158,31 +151,30 @@ function SidebarContent({
         ) : null}
 
         {!isMarketing ? (
-          <div className="mt-5 rounded-lg border border-copper-500/25 bg-copper-500/[0.08] p-3">
+          <div className="mt-5 rounded-[10px] border border-copper-500/25 bg-copper-500/[0.08] p-3">
             <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#F0C7A3]">
               <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
               Advisor access
             </div>
             <p className="mt-1 text-[11.5px] leading-[1.55] text-brand-50/60">
-              Campaign planning, creative approvals and launch are limited to Marketing accounts.
+              Campaign planning and launch tools are for Marketing accounts.
             </p>
           </div>
         ) : null}
       </nav>
 
       {isMarketing ? (
-        <div className="mx-4 mb-4 rounded-lg border border-white/[0.08] bg-white/[0.035] px-3 py-3">
-          <div className="flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#E7B48A]">
-            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-[#E7B48A] opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#E7B48A]" />
-            </span>
-            Simulation mode
+        <div className="mx-5 mb-5 flex items-start gap-2.5 border-t border-white/[0.07] pt-4">
+          <span
+            className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#D89A6C]"
+            aria-hidden="true"
+          />
+          <div>
+            <p className="text-xs font-medium text-brand-50/85">Simulation mode</p>
+            <p className="mt-0.5 text-[11.5px] leading-5 text-brand-50/45">
+              Launches are simulated. No live ad accounts are connected.
+            </p>
           </div>
-          <p className="mt-1.5 text-[11.5px] leading-[1.55] text-brand-50/55">
-            Launches are simulated and no real ad platforms are contacted. Estimates are planning
-            assumptions.
-          </p>
         </div>
       ) : null}
     </div>
@@ -327,7 +319,7 @@ export function AppShell() {
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[252px] flex-col bg-brand-900 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col bg-brand-900 lg:flex">
         <SidebarContent isMarketing={isMarketing} />
       </aside>
 
@@ -348,7 +340,7 @@ export function AppShell() {
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation"
-              className="absolute right-3 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-brand-50/70 hover:bg-white/10 hover:text-white"
+              className="absolute right-3 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-lg text-brand-50/70 hover:bg-white/10 hover:text-white"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -357,10 +349,10 @@ export function AppShell() {
         </div>
       ) : null}
 
-      <div className="flex min-h-screen flex-col lg:pl-[252px]">
+      <div className="flex min-h-screen flex-col lg:pl-[248px]">
         {/* Topbar */}
         <header className="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur-md">
-          <div className="flex h-[60px] items-center gap-3 px-4 sm:px-6 lg:px-8">
+          <div className="flex h-14 items-center gap-3 px-4 sm:px-6 lg:px-8">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -380,15 +372,13 @@ export function AppShell() {
                   const last = index === crumbs.length - 1;
                   return (
                     <span key={`${crumb}-${index}`} className="flex min-w-0 items-center gap-1.5">
-                      {index > 0 || crumbs.length > 0 ? (
-                        <ChevronRight
-                          className={cx(
-                            'h-3.5 w-3.5 shrink-0 text-ink-300',
-                            index === 0 && 'hidden sm:block',
-                          )}
-                          aria-hidden="true"
-                        />
-                      ) : null}
+                      <ChevronRight
+                        className={cx(
+                          'h-3.5 w-3.5 shrink-0 text-ink-300',
+                          index === 0 && 'hidden sm:block',
+                        )}
+                        aria-hidden="true"
+                      />
                       <span
                         className={cx(
                           'truncate',
@@ -404,7 +394,7 @@ export function AppShell() {
               </nav>
             </div>
 
-            <div ref={actionsRef} className="relative flex items-center gap-1.5 sm:gap-2">
+            <div ref={actionsRef} className="relative flex items-center gap-1 sm:gap-1.5">
               {isMarketing ? (
                 <>
                   {/* Quick campaign search */}
@@ -414,7 +404,7 @@ export function AppShell() {
                       onClick={() => setMenu(menu === 'search' ? null : 'search')}
                       aria-haspopup="dialog"
                       aria-expanded={menu === 'search'}
-                      className="hidden h-9 w-[220px] items-center gap-2 rounded-lg border border-line bg-surface/80 px-3 text-left text-[13px] text-ink-500 shadow-card transition-colors hover:border-line-strong hover:text-ink-700 md:flex xl:w-[280px]"
+                      className="hidden h-9 w-[200px] items-center gap-2 rounded-lg border border-line bg-surface px-3 text-left text-[13px] text-ink-500 shadow-card transition-colors hover:border-line-strong hover:text-ink-700 md:flex xl:w-[260px]"
                     >
                       <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span className="flex-1 truncate">Search campaigns…</span>
@@ -660,7 +650,7 @@ export function AppShell() {
         </header>
 
         <main id="main-content" className="flex-1">
-          <div className="mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <div className="mx-auto w-full max-w-[1320px] px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
             <Outlet />
           </div>
         </main>

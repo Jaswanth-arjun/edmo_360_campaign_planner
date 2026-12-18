@@ -631,8 +631,8 @@ export function CreativeTab() {
             Creative assets
           </h2>
           <p className="mt-1 max-w-2xl text-[13px] leading-6 text-ink-600">
-            Edit each asset against channel limits and policy checks, keep a full version history,
-            then approve. Approval is always re-validated on the server.
+            Edit each asset, check channel limits and policy, and approve it. Every save re-runs
+            validation.
           </p>
         </div>
         <span className="shrink-0 text-xs text-ink-500">
@@ -648,9 +648,9 @@ export function CreativeTab() {
         </Notice>
       ) : null}
 
-      <div className="grid items-start gap-6 xl:grid-cols-[266px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[266px_minmax(0,1fr)]">
         {/* Asset list */}
-        <aside className="space-y-4 xl:sticky xl:top-[84px]">
+        <aside className="min-w-0 space-y-4 xl:sticky xl:top-[72px]">
           <Card className="overflow-hidden">
             <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
               <h3 className="text-[13px] font-semibold text-ink-900">Asset set</h3>
@@ -712,16 +712,9 @@ export function CreativeTab() {
               How approvals work
             </p>
             <ul className="mt-2 space-y-1.5 text-[11.5px] leading-5 text-ink-600">
-              <li>
-                • Saving edits always creates a new draft version and clears any previous approval.
-              </li>
-              <li>
-                • Regenerating never auto-approves — the fresh version must be reviewed and
-                approved.
-              </li>
-              <li>
-                • Every save, regenerate and approval re-runs the same server validation engine.
-              </li>
+              <li>• Saving an edit creates a new draft and clears approval.</li>
+              <li>• Regenerating creates a draft. It never auto-approves.</li>
+              <li>• Each save, regenerate and approval runs validation again.</li>
             </ul>
           </div>
         </aside>
@@ -734,9 +727,7 @@ export function CreativeTab() {
                 <div className="flex min-w-0 items-start gap-3">
                   <AssetTile asset={selectedAsset} />
                   <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-500">
-                      {visual.kicker}
-                    </p>
+                    <p className="text-[11.5px] font-medium text-ink-500">{visual.kicker}</p>
                     <h3 className="mt-0.5 break-words text-[16px] font-semibold leading-6 tracking-[-0.01em] text-ink-950">
                       {selectedAsset.title}
                     </h3>

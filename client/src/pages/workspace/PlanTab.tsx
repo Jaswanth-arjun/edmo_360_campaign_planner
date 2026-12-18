@@ -157,7 +157,7 @@ function PlanSummaryCard({
         <div className="flex items-end justify-between gap-3">
           <div>
             <p className="text-xs font-medium text-ink-500">Estimated registrations</p>
-            <p className="mt-1 font-mono text-[28px] font-medium leading-none tracking-[-0.02em] text-ink-950">
+            <p className="mt-1 text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink-950 tabular-nums">
               {formatNumber(summary.estimatedRegistrations)}
             </p>
           </div>
@@ -230,26 +230,20 @@ function ApprovedRecCard({
           </p>
           <dl className="mt-4 grid grid-cols-2 gap-3 rounded-lg border border-line bg-canvas/60 p-3 sm:grid-cols-3">
             <div>
-              <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
-                Allocated budget
-              </dt>
+              <dt className="text-[11.5px] font-medium text-ink-500">Allocated budget</dt>
               <dd className="mt-1 font-mono text-[14px] font-medium text-ink-950">
                 {paid ? formatCurrency(rec.allocatedBudgetCents) : 'No paid budget'}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
-                Cost per registration
-              </dt>
+              <dt className="text-[11.5px] font-medium text-ink-500">Cost per registration</dt>
               <dd className="mt-1 font-mono text-[14px] font-medium text-ink-950">
                 {paid ? formatCurrency(rec.costPerRegistrationCents, true) : 'Organic model'}
               </dd>
             </div>
             <div className="col-span-2 sm:col-span-1 sm:text-right">
-              <dt className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
-                Est. registrations
-              </dt>
-              <dd className="mt-1 font-mono text-[17px] font-medium text-ink-950">
+              <dt className="text-[11.5px] font-medium text-ink-500">Est. registrations</dt>
+              <dd className="mt-1 text-[17px] font-semibold text-ink-950 tabular-nums">
                 {formatNumber(estimate)}
               </dd>
             </div>
@@ -601,7 +595,7 @@ export function PlanTab() {
           </p>
         </Notice>
 
-        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0 space-y-4">
             <div>
               <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-ink-950">
@@ -653,7 +647,7 @@ export function PlanTab() {
             ) : null}
           </div>
 
-          <aside className="space-y-4 xl:sticky xl:top-[84px]">
+          <aside className="space-y-4 xl:sticky xl:top-[72px]">
             <PlanSummaryCard
               summary={campaign.planningSummary}
               selectedCount={selectedRows.length}
@@ -701,10 +695,8 @@ export function PlanTab() {
             Campaign plan &amp; budget
           </h2>
           <p className="mt-1 max-w-2xl text-[13px] leading-6 text-ink-600">
-            Choose which recommended campaigns run and how the{' '}
-            {formatCurrency(campaign.brief.paidBudgetCents)} paid budget is split between them.
-            Allocations can’t exceed the available budget; totals and projections update as you
-            type.
+            Choose which recommendations run and how to split the{' '}
+            {formatCurrency(campaign.brief.paidBudgetCents)} paid budget. Totals update as you type.
           </p>
         </div>
         <span className="shrink-0 text-xs text-ink-500">
@@ -712,7 +704,7 @@ export function PlanTab() {
         </span>
       </div>
 
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-3">
           {rows.map((row) => {
             const meta = CHANNEL_META[row.rec.channel];
@@ -765,9 +757,7 @@ export function PlanTab() {
 
                     <div className="mt-4 grid gap-3 rounded-lg border border-line bg-canvas/60 p-3 sm:grid-cols-[minmax(0,1fr)_170px_108px] sm:items-start">
                       <div className="min-w-0">
-                        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
-                          Budget allocation
-                        </p>
+                        <p className="text-[11.5px] font-medium text-ink-500">Budget allocation</p>
                         <div className="mt-1.5">
                           {row.paid ? (
                             <Input
@@ -800,9 +790,7 @@ export function PlanTab() {
                         ) : null}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
-                          Suggested
-                        </p>
+                        <p className="text-[11.5px] font-medium text-ink-500">Suggested</p>
                         <p className="mt-1.5 text-[13px] leading-5 text-ink-800">
                           {row.paid ? (
                             <>
@@ -825,12 +813,10 @@ export function PlanTab() {
                         </p>
                       </div>
                       <div className="min-w-0 sm:text-right">
-                        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
-                          Est. registrations
-                        </p>
+                        <p className="text-[11.5px] font-medium text-ink-500">Est. registrations</p>
                         <p
                           className={cx(
-                            'mt-1.5 font-mono text-[18px] font-medium leading-6',
+                            'mt-1.5 text-[18px] font-semibold leading-6 tabular-nums',
                             row.isSelected ? 'text-ink-950' : 'text-ink-400',
                           )}
                         >
@@ -845,13 +831,12 @@ export function PlanTab() {
           })}
 
           <p className="px-1 text-xs leading-5 text-ink-500">
-            Suggested allocations are a starting point only. Toggle a campaign to include or exclude
-            it, and edit any paid allocation in whole dollars or cents (minimum $1.00 per selected
-            paid campaign).
+            Suggested allocations are a starting point. Edit any paid amount in dollars or cents
+            (minimum $1.00 per selected paid campaign).
           </p>
         </div>
 
-        <aside className="space-y-4 xl:sticky xl:top-[84px]">
+        <aside className="space-y-4 xl:sticky xl:top-[72px]">
           <PlanSummaryCard
             summary={summary}
             selectedCount={selectedRows.length}
@@ -955,9 +940,7 @@ export function PlanTab() {
       >
         <div className="space-y-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-500">
-              Campaigns going into the plan
-            </p>
+            <p className="text-[11.5px] font-medium text-ink-500">Campaigns in this plan</p>
             <ul className="mt-2 divide-y divide-line rounded-lg border border-line">
               {selectedRows.map((row) => (
                 <li

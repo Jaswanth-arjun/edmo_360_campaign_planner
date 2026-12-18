@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowRight, CalendarDays, Clock3 } from 'lucide-react';
+import { ArrowRight, CalendarDays, Check, Clock3 } from 'lucide-react';
 import {
   EVENT_TYPE_DESCRIPTIONS,
   EVENT_TYPE_LABELS,
@@ -140,7 +140,7 @@ export function BriefForm({
   const previewDateValid = /^\d{4}-\d{2}-\d{2}$/.test(eventDate ?? '');
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5">
+    <form onSubmit={submit} noValidate className="min-w-0 space-y-5">
       {notice}
       {formError ? (
         <Notice tone="error" title="We couldn’t save this brief">
@@ -149,20 +149,12 @@ export function BriefForm({
       ) : null}
 
       <Card className="overflow-hidden">
-        {/* Section 1 — Event & program */}
+        {/* Event & program */}
         <div className="px-5 py-6 sm:px-7">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 className="text-[15px] font-semibold text-ink-950">Event &amp; program</h2>
-              <p className="mt-1 text-[13px] leading-5 text-ink-600">
-                What kind of event are you running, and which program is it for? This shapes the
-                channel mix.
-              </p>
-            </div>
-            <span className="hidden rounded-md border border-line bg-canvas px-2 py-1 font-mono text-[10.5px] uppercase tracking-wider text-ink-500 sm:inline-block">
-              Step 1 of 3
-            </span>
-          </div>
+          <h2 className="text-[15px] font-semibold text-ink-950">Event &amp; program</h2>
+          <p className="mt-1 text-[13px] leading-5 text-ink-600">
+            Pick the event type and the program it promotes.
+          </p>
 
           <div className="mt-5">
             <p className="mb-2 text-[13px] font-medium text-ink-800" id="event-type-label">
@@ -171,7 +163,7 @@ export function BriefForm({
             <div
               role="radiogroup"
               aria-labelledby="event-type-label"
-              className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3"
+              className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3"
             >
               {EVENT_TYPES.map((option) => {
                 const selected = eventType === option;
@@ -179,10 +171,10 @@ export function BriefForm({
                   <label
                     key={option}
                     className={cx(
-                      'group relative flex cursor-pointer gap-2.5 rounded-xl border p-3 transition-all duration-150 focus-within:ring-2 focus-within:ring-brand-500/40',
+                      'group relative flex h-full min-w-0 cursor-pointer gap-2.5 rounded-xl border p-3.5 transition-colors duration-150 focus-within:ring-2 focus-within:ring-brand-500/40',
                       selected
-                        ? 'border-brand-600 bg-brand-50/70 shadow-[inset_0_0_0_1px_rgba(28,76,59,0.55)]'
-                        : 'border-line bg-surface hover:border-line-strong hover:bg-canvas/60',
+                        ? 'border-brand-600 bg-brand-50/60 ring-1 ring-brand-600'
+                        : 'border-line bg-surface hover:border-line-strong hover:bg-canvas/50',
                     )}
                   >
                     <input
@@ -195,12 +187,12 @@ export function BriefForm({
                       className={cx(
                         'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors',
                         selected
-                          ? 'border-brand-700 bg-brand-700'
+                          ? 'border-brand-700 bg-brand-700 text-white'
                           : 'border-line-strong bg-surface',
                       )}
                       aria-hidden="true"
                     >
-                      {selected ? <span className="h-1.5 w-1.5 rounded-full bg-white" /> : null}
+                      {selected ? <Check className="h-2.5 w-2.5" strokeWidth={3.5} /> : null}
                     </span>
                     <span className="min-w-0">
                       <span
@@ -241,16 +233,12 @@ export function BriefForm({
               label="Event title"
               htmlFor="eventTitle"
               error={errors.eventTitle?.message}
-              hint={
-                errors.eventTitle
-                  ? undefined
-                  : 'This becomes the campaign name and the headline in creative.'
-              }
+              hint={errors.eventTitle ? undefined : 'Used as the campaign name and ad headline.'}
               action={
                 <span
                   className={cx(
-                    'font-mono text-[11px]',
-                    eventTitle.length > 120 ? 'text-signal-red' : 'text-ink-500',
+                    'text-[11px] tabular-nums',
+                    eventTitle.length > 120 ? 'text-signal-red' : 'text-ink-400',
                   )}
                 >
                   {eventTitle.length}/120
@@ -270,19 +258,12 @@ export function BriefForm({
 
         <div className="h-px bg-line" />
 
-        {/* Section 2 — Schedule & audience */}
+        {/* Date & audience */}
         <div className="px-5 py-6 sm:px-7">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 className="text-[15px] font-semibold text-ink-950">Schedule &amp; audience</h2>
-              <p className="mt-1 text-[13px] leading-5 text-ink-600">
-                When does the event take place, and who should see the campaign?
-              </p>
-            </div>
-            <span className="hidden rounded-md border border-line bg-canvas px-2 py-1 font-mono text-[10.5px] uppercase tracking-wider text-ink-500 sm:inline-block">
-              Step 2 of 3
-            </span>
-          </div>
+          <h2 className="text-[15px] font-semibold text-ink-950">Date &amp; audience</h2>
+          <p className="mt-1 text-[13px] leading-5 text-ink-600">
+            When is the event, and who should we reach?
+          </p>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_220px]">
             <Field
@@ -349,13 +330,13 @@ export function BriefForm({
               hint={
                 errors.targetAudience
                   ? undefined
-                  : 'Be specific about experience level, goals and interests — recommendations and ad copy use this.'
+                  : 'Experience level, goals and interests. Used in recommendations and ad copy.'
               }
               action={
                 <span
                   className={cx(
-                    'font-mono text-[11px]',
-                    targetAudience.length > 400 ? 'text-signal-red' : 'text-ink-500',
+                    'text-[11px] tabular-nums',
+                    targetAudience.length > 400 ? 'text-signal-red' : 'text-ink-400',
                   )}
                 >
                   {targetAudience.length}/400
@@ -376,31 +357,19 @@ export function BriefForm({
 
         <div className="h-px bg-line" />
 
-        {/* Section 3 — Goals & budget */}
+        {/* Goal & budget */}
         <div className="px-5 py-6 sm:px-7">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 className="text-[15px] font-semibold text-ink-950">Goals &amp; budget</h2>
-              <p className="mt-1 text-[13px] leading-5 text-ink-600">
-                Set a registration target and the paid media budget available. Recommendations will
-                allocate within it.
-              </p>
-            </div>
-            <span className="hidden rounded-md border border-line bg-canvas px-2 py-1 font-mono text-[10.5px] uppercase tracking-wider text-ink-500 sm:inline-block">
-              Step 3 of 3
-            </span>
-          </div>
+          <h2 className="text-[15px] font-semibold text-ink-950">Goal &amp; budget</h2>
+          <p className="mt-1 text-[13px] leading-5 text-ink-600">
+            Set a registration target and the paid budget to divide.
+          </p>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field
               label="Registration goal"
               htmlFor="registrationGoal"
               error={errors.registrationGoal?.message}
-              hint={
-                errors.registrationGoal
-                  ? undefined
-                  : 'Total registrations you want from this event (1–100,000).'
-              }
+              hint={errors.registrationGoal ? undefined : '1–100,000 registrations.'}
             >
               <Input
                 id="registrationGoal"
@@ -419,11 +388,7 @@ export function BriefForm({
               label="Paid marketing budget"
               htmlFor="paidBudget"
               error={errors.paidBudget?.message}
-              hint={
-                errors.paidBudget
-                  ? undefined
-                  : 'USD, $100–$1,000,000. Organic social uses no paid budget.'
-              }
+              hint={errors.paidBudget ? undefined : '$100–$1,000,000. Organic social is free.'}
             >
               <Input
                 id="paidBudget"
@@ -442,12 +407,9 @@ export function BriefForm({
 
           {mode === 'create' && !errors.paidBudget ? (
             <p className="mt-3 text-xs leading-5 text-ink-500">
-              Starting budget shown:{' '}
-              <span className="font-mono text-[11.5px] text-ink-600">
-                ${centsToDollarInput(Math.round(Number(defaultValues.paidBudget) * 100))}
-              </span>{' '}
-              with an initial goal of {defaultValues.registrationGoal} registrations. Adjust both to
-              match your event.
+              Starts at ${centsToDollarInput(Math.round(Number(defaultValues.paidBudget) * 100))}{' '}
+              and a goal of {defaultValues.registrationGoal} registrations. Change either to match
+              your event.
             </p>
           ) : null}
         </div>
@@ -468,13 +430,6 @@ export function BriefForm({
           </Button>
         </div>
       </Card>
-
-      {mode === 'create' ? (
-        <p className="px-1 text-xs leading-5 text-ink-500">
-          After saving, EDMO 360 immediately generates 4–6 contextual campaign recommendations
-          within your budget. You can adjust selections and allocations before approving the plan.
-        </p>
-      ) : null}
     </form>
   );
 }
