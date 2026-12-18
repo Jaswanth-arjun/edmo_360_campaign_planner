@@ -20,6 +20,23 @@ interface ErrorBody {
   };
 }
 
+interface BodyParserError {
+  type?: string;
+  status?: number;
+  statusCode?: number;
+  expose?: boolean;
+}
+
+/** Errors thrown by body-parser (bad JSON, oversized payload, bad charset). */
+function isBodyParserError(error: unknown): error is BodyParserError {
+  if (!error || typeof error !== 'object') return false;
+  const candidate = error as BodyParserError;
+  return (
+    typeof candidate.type === 'string' &&
+    (typeof candidate.status === 'number' || typeof candidate.statusCode === 'number')
+  );
+}
+
 function errorResponse(
   status: number,
   code: string,
@@ -53,6 +70,36 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
       400,
       'INVALID_JSON',
       'The request body is not valid JSON.',
+    );
+    res.status(status).json(body);
+    return;
+  }
+
+  // Body-parser failures carry an HTTP status and a `type`; map them instead of
+  // letting an oversized or unsupported payload fall through to a 500.
+  if (isBodyParserError(error)) {
+    if (error.type === 'entity.too.large') {
+      const { status, body } = errorResponse(
+        413,
+        'PAYLOAD_TOO_LARGE',
+        'The request body is too large.',
+      );
+      res.status(status).json(body);
+      return;
+    }
+    if (error.type === 'entity.parse.failed') {
+      const { status, body } = errorResponse(
+        400,
+        'INVALID_JSON',
+        'The request body is not valid JSON.',
+      );
+      res.status(status).json(body);
+      return;
+    }
+    const { status, body } = errorResponse(
+      400,
+      'INVALID_REQUEST_BODY',
+      'The request body could not be read.',
     );
     res.status(status).json(body);
     return;

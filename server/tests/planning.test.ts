@@ -134,6 +134,10 @@ describe('budget allocation', () => {
       ],
       [12_345_700, ['META_ADS', 'LINKEDIN_ADS', 'EMAIL_CAMPAIGN']],
       [200_000, ['ORGANIC_SOCIAL']],
+      // Budgets with cents must still be allocated in full.
+      [10_050, ['META_ADS', 'GOOGLE_SEARCH_ADS', 'EMAIL_CAMPAIGN', 'RETARGETING']],
+      [100_099, ['META_ADS', 'LINKEDIN_ADS', 'GOOGLE_SEARCH_ADS', 'RETARGETING', 'EMAIL_CAMPAIGN']],
+      [33_333, ['META_ADS', 'GOOGLE_SEARCH_ADS', 'ORGANIC_SOCIAL', 'EMAIL_CAMPAIGN']],
     ];
     for (const [total, channels] of cases) {
       const allocations = allocateChannelBudgets(total, channels);
@@ -144,6 +148,10 @@ describe('budget allocation', () => {
         expect(paidSum).toBe(total);
       } else {
         expect(paidSum).toBe(0);
+      }
+      for (const channel of channels) {
+        expect(Number.isInteger(allocations[channel])).toBe(true);
+        expect(allocations[channel]).toBeGreaterThanOrEqual(0);
       }
       expect(allocations.ORGANIC_SOCIAL).toBe(0);
     }

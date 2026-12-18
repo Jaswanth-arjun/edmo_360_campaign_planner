@@ -151,9 +151,12 @@ export function allocateChannelBudgets(
   if (paid.length === 0 || totalDollars === 0) return result;
 
   const totalWeight = paid.reduce((sum, channel) => sum + CHANNEL_BUDGET_WEIGHTS[channel], 0);
+  const leftoverCents = Math.max(0, totalBudgetCents - totalDollars * 100);
   const raw = paid.map((channel) => ({
     channel,
     exact: (totalDollars * CHANNEL_BUDGET_WEIGHTS[channel]) / totalWeight,
+    centsExact:
+      ((totalDollars * 100 + leftoverCents) * CHANNEL_BUDGET_WEIGHTS[channel]) / totalWeight,
   }));
   const allocated = raw.map((entry) => ({
     ...entry,
@@ -180,6 +183,26 @@ export function allocateChannelBudgets(
 
   for (const entry of allocated) {
     result[entry.channel] = entry.dollars * 100;
+  }
+
+  // A budget with cents (e.g. $100.50) still has to be allocated in full. Once
+  // whole dollars are placed, hand the remaining cents to the channels whose
+  // exact cent share was rounded down the furthest. Whole-dollar budgets skip
+  // this entirely, so their allocations stay whole-dollar amounts.
+  if (leftoverCents > 0 && !paid.every((channel) => result[channel] === 0)) {
+    const byCentFraction = [...allocated].sort((a, b) => {
+      const aFrac = a.centsExact - Math.floor(a.centsExact);
+      const bFrac = b.centsExact - Math.floor(b.centsExact);
+      return bFrac - aFrac;
+    });
+    let remainingCents = leftoverCents;
+    let centCursor = 0;
+    while (remainingCents > 0 && byCentFraction.length > 0) {
+      const target = byCentFraction[centCursor % byCentFraction.length];
+      result[target.channel] += 1;
+      remainingCents -= 1;
+      centCursor += 1;
+    }
   }
   return result;
 }

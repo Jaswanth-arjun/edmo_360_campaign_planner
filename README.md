@@ -269,7 +269,7 @@ interface TextGenerator {
 - Opaque session tokens (32 random bytes, base64url) stored as SHA-256 hashes; delivered in an `httpOnly`, `sameSite`, `secure`-aware cookie. Logout revokes the row immediately, so a copied cookie stops working.
 - bcrypt (12 rounds) password hashing; generic `401 INVALID_CREDENTIALS` for unknown emails and wrong passwords; in-memory login rate limiting (`429 TOO_MANY_ATTEMPTS`).
 - Every business route is behind `requireAuth` + `requireMarketing`. Advisors get `403 ROLE_FORBIDDEN` from the API, and the client never mounts marketing pages or fires their queries for them.
-- Zod validation at every boundary, centralised error handler, Helmet headers, CORS allow-list, 250 kB JSON limit.
+- Zod validation at every boundary, centralised error handler, Helmet headers, CORS allow-list, 250 kB JSON limit (oversized bodies return `413 PAYLOAD_TOO_LARGE`, malformed JSON `400 INVALID_JSON` — never a 500).
 - Audit entries record user, role, action, campaign, structured details and timestamp; no mutation endpoints exist.
 
 ---
@@ -405,7 +405,7 @@ cd /opt/edmo360 && sudo bash deploy/ec2/deploy.sh
 - **npm workspaces monorepo** so the API, SPA and shared domain layer version together; `shared/src` is imported by relative paths and bundled into the server output by tsup, so production does not ship TypeScript sources.
 - **One validation engine in `shared`** means the browser and the API cannot disagree about Google limits, prohibited promises or form requirements.
 - **Whole workflow lives in the API.** The UI never decides whether an asset is valid or a campaign is launchable; it renders server state. Launch readiness is computed by a single `computeReadiness` helper used by the detail DTO, the launch precheck and the launch transaction.
-- **Money as integer cents**, budget allocation with largest-remainder rounding so suggested allocations sum exactly to the budget.
+- **Money as integer cents**, budget allocation with largest-remainder rounding so suggested allocations sum exactly to the budget — including budgets that include cents (e.g. `$2,500.50`), where the leftover cents are distributed by largest fractional share.
 - **Sessions in the database**, not JWTs, so logout and expiry are enforceable and auditable.
 - **SQLite + Prisma** keeps local setup to one file while migrations and a persistent disk make it production-viable for a single-instance workspace.
 - **No fake charts or placeholder stats** — every number on screen comes from a real query.
