@@ -297,7 +297,7 @@ npm run build
 
 ## Deployment
 
-Config files are committed, but **no deployment has been performed** and no live URL exists. The steps below are the exact manual process.
+A live prototype is deployed on AWS EC2 at **https://edmo360-demo.duckdns.org** (single-origin Express + built SPA, SQLite on EBS). The steps below document how it was deployed and how to repeat the process on Render, Vercel, EC2 or App Runner.
 
 ### 1. API → Render (persistent SQLite)
 

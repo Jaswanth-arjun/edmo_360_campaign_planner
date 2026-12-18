@@ -193,7 +193,7 @@ function Onboarding({ name }: { name: string }) {
         description="Your workspace is ready. Start with one event."
       />
 
-      <Card className="overflow-hidden border-brand-800 bg-brand-800">
+      <section className="overflow-hidden rounded-xl border border-brand-800 bg-brand-800 shadow-card">
         <div className="px-6 py-8 sm:px-9 sm:py-10">
           <h2 className="max-w-xl text-[24px] font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[28px]">
             Turn your next admissions event into a campaign plan.
@@ -212,7 +212,7 @@ function Onboarding({ name }: { name: string }) {
             Create campaign
           </Button>
         </div>
-      </Card>
+      </section>
 
       <div className="grid gap-4 lg:grid-cols-3">
         {steps.map((step) => {

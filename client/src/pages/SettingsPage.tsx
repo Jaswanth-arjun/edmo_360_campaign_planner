@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
+  Check,
   Cpu,
   Lock,
   LogOut,
@@ -32,6 +33,25 @@ import {
   cx,
   useToast,
 } from '@/components/ui';
+
+function SectionHeading({ title, description }: { title: string; description?: string }) {
+  return (
+    <div>
+      <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-ink-950">{title}</h2>
+      {description ? (
+        <p className="mt-1 max-w-2xl text-[13px] leading-6 text-ink-600">{description}</p>
+      ) : null}
+    </div>
+  );
+}
+
+function Code({ children }: { children: string }) {
+  return (
+    <code className="rounded bg-ink-100 px-1 py-0.5 font-mono text-[11px] text-ink-800">
+      {children}
+    </code>
+  );
+}
 
 /* ------------------------------------------------------------------ */
 /* Planning assumptions (Marketing only)                                */
@@ -93,16 +113,11 @@ function PlanningAssumptions() {
       : 'LLM selected · not ready';
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-ink-950">
-          Planning assumptions
-        </h2>
-        <p className="mt-1 max-w-2xl text-[13px] leading-6 text-ink-600">
-          How EDMO 360 estimates registrations from your budget. Values come from the API, so
-          nothing is hard-coded here.
-        </p>
-      </div>
+    <section className="space-y-4">
+      <SectionHeading
+        title="Planning assumptions"
+        description="How EDMO 360 estimates registrations from your budget. Values come from the API, so nothing is hard-coded here."
+      />
 
       <Notice tone="info" title="Illustrative figures, not promises">
         {assumptions.disclaimer}
@@ -125,28 +140,22 @@ function PlanningAssumptions() {
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Badge tone="neutral">USD</Badge>
-            <Badge tone="neutral">Rounded down</Badge>
-          </div>
+          <p className="text-xs text-ink-500">Amounts in USD · rounded down</p>
         </div>
 
         {/* Desktop table */}
-        <div className="hidden overflow-x-auto md:block">
-          <table className="w-full min-w-[780px] text-left">
+        <div className="hidden md:block">
+          <table className="w-full text-left">
             <thead>
               <tr className="border-b border-line text-[11.5px] font-medium text-ink-500">
                 <th scope="col" className="px-5 py-2.5 font-medium">
                   Channel
                 </th>
-                <th scope="col" className="px-3 py-2.5 font-medium">
+                <th scope="col" className="px-3 py-2.5 text-right font-medium">
                   Cost per registration
                 </th>
-                <th scope="col" className="px-3 py-2.5 font-medium">
+                <th scope="col" className="px-5 py-2.5 text-right font-medium">
                   Est. regs. per $1,000
-                </th>
-                <th scope="col" className="px-5 py-2.5 font-medium">
-                  Assumption notes
                 </th>
               </tr>
             </thead>
@@ -155,8 +164,8 @@ function PlanningAssumptions() {
                 const Icon = row.Icon;
                 return (
                   <tr key={row.channel} className="align-top">
-                    <td className="px-5 py-3.5">
-                      <div className="flex items-center gap-3">
+                    <td className="px-5 py-4">
+                      <div className="flex items-start gap-3">
                         <span
                           className={cx(
                             'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
@@ -169,17 +178,17 @@ function PlanningAssumptions() {
                         <div className="min-w-0">
                           <p className="text-[13px] font-semibold text-ink-950">{row.label}</p>
                           <p className="mt-0.5 text-[11.5px] text-ink-500">{row.placement}</p>
+                          <p className="mt-1.5 max-w-md text-xs leading-5 text-ink-600">
+                            {row.description}
+                          </p>
                         </div>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3.5 text-[12.5px] text-ink-900 tabular-nums">
+                    <td className="whitespace-nowrap px-3 py-4 text-right text-[13px] font-medium text-ink-900 tabular-nums">
                       {formatCurrency(row.costPerRegistrationCents, true)}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3.5 text-[12.5px] text-ink-900 tabular-nums">
+                    <td className="whitespace-nowrap px-5 py-4 text-right text-[13px] font-medium text-ink-900 tabular-nums">
                       {formatNumber(row.perThousand)}
-                    </td>
-                    <td className="max-w-[340px] px-5 py-3.5 text-xs leading-5 text-ink-600">
-                      {row.description}
                     </td>
                   </tr>
                 );
@@ -212,13 +221,13 @@ function PlanningAssumptions() {
                         <dt className="text-[11px] font-medium text-ink-500">
                           Cost / registration
                         </dt>
-                        <dd className="mt-0.5 text-[12.5px] text-ink-900 tabular-nums">
+                        <dd className="mt-0.5 text-[12.5px] font-medium text-ink-900 tabular-nums">
                           {formatCurrency(row.costPerRegistrationCents, true)}
                         </dd>
                       </div>
                       <div className="rounded-lg border border-line bg-canvas/60 px-2.5 py-2">
                         <dt className="text-[11px] font-medium text-ink-500">Per $1,000</dt>
-                        <dd className="mt-0.5 text-[12.5px] text-ink-900 tabular-nums">
+                        <dd className="mt-0.5 text-[12.5px] font-medium text-ink-900 tabular-nums">
                           {formatNumber(row.perThousand)} regs.
                         </dd>
                       </div>
@@ -256,28 +265,28 @@ function PlanningAssumptions() {
         </div>
 
         <dl className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
-          <div className="px-4 py-4">
+          <div className="px-5 py-4">
             <dt className="text-[11.5px] font-medium text-ink-500">Assumed reach</dt>
             <dd className="mt-1 text-lg font-semibold text-ink-950 tabular-nums">
               {formatNumber(organic.assumedReach)}
             </dd>
             <p className="mt-0.5 text-[11px] text-ink-500">impressions</p>
           </div>
-          <div className="px-4 py-4">
+          <div className="px-5 py-4">
             <dt className="text-[11.5px] font-medium text-ink-500">Click-through rate</dt>
             <dd className="mt-1 text-lg font-semibold text-ink-950 tabular-nums">
               {organic.clickThroughRatePct}%
             </dd>
             <p className="mt-0.5 text-[11px] text-ink-500">of assumed reach</p>
           </div>
-          <div className="px-4 py-4">
+          <div className="px-5 py-4">
             <dt className="text-[11.5px] font-medium text-ink-500">Registration rate</dt>
             <dd className="mt-1 text-lg font-semibold text-ink-950 tabular-nums">
               {organic.registrationRatePct}%
             </dd>
             <p className="mt-0.5 text-[11px] text-ink-500">of clicks</p>
           </div>
-          <div className="px-4 py-4">
+          <div className="px-5 py-4">
             <dt className="text-[11.5px] font-medium text-ink-500">Est. registrations</dt>
             <dd className="mt-1 text-lg font-semibold text-ink-950 tabular-nums">
               {formatNumber(organic.estimatedRegistrations)}
@@ -315,20 +324,67 @@ function PlanningAssumptions() {
         <div className="space-y-4 px-5 py-4">
           {llmSelected && !generation.llmReady ? (
             <Notice tone="warning" title="LLM provider is selected but not ready">
-              Set both{' '}
-              <code className="rounded bg-white/60 px-1 py-0.5 font-mono text-[11px] text-ink-800">
-                LLM_API_KEY
-              </code>{' '}
-              and{' '}
-              <code className="rounded bg-white/60 px-1 py-0.5 font-mono text-[11px] text-ink-800">
-                LLM_MODEL
-              </code>{' '}
-              on the server, then restart it.{' '}
+              Set both <Code>LLM_API_KEY</Code> and <Code>LLM_MODEL</Code> on the server, then
+              restart it.{' '}
               {generation.fallbackToTemplate
                 ? 'Until then, generation falls back to the deterministic template generator.'
                 : 'Template fallback is disabled, so generation will fail until the provider is configured.'}
             </Notice>
           ) : null}
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div
+              className={cx(
+                'rounded-xl border p-4',
+                !llmSelected ? 'border-brand-100 bg-brand-50/50' : 'border-line bg-canvas/50',
+              )}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p className="flex items-center gap-1.5 text-[13px] font-semibold text-ink-950">
+                  <Sparkles className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
+                  Template generator
+                </p>
+                {!llmSelected ? (
+                  <Badge tone="brand">
+                    <Check className="h-3 w-3" aria-hidden="true" />
+                    In use
+                  </Badge>
+                ) : (
+                  <Badge tone="neutral">Fallback</Badge>
+                )}
+              </div>
+              <p className="mt-1.5 text-xs leading-5 text-ink-600">
+                Always available offline. Builds predictable copy from the brief, channel and
+                planning assumptions. No API key needed.
+              </p>
+            </div>
+            <div
+              className={cx(
+                'rounded-xl border p-4',
+                llmSelected ? 'border-brand-100 bg-brand-50/50' : 'border-line bg-canvas/50',
+              )}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p className="flex items-center gap-1.5 text-[13px] font-semibold text-ink-950">
+                  <Wand2 className="h-3.5 w-3.5 text-copper-600" aria-hidden="true" />
+                  LLM generator
+                </p>
+                {llmSelected ? (
+                  <Badge tone="brand">
+                    <Check className="h-3 w-3" aria-hidden="true" />
+                    In use
+                  </Badge>
+                ) : (
+                  <Badge tone="neutral">Optional</Badge>
+                )}
+              </div>
+              <p className="mt-1.5 text-xs leading-5 text-ink-600">
+                Enable with <Code>GENERATION_PROVIDER=llm</Code>, <Code>LLM_API_KEY</Code> and{' '}
+                <Code>LLM_MODEL</Code>. Its output goes through the same validation and falls back
+                to the template when <Code>LLM_FALLBACK_TO_TEMPLATE</Code> is enabled.
+              </p>
+            </div>
+          </div>
 
           <dl className="grid gap-x-6 gap-y-3 text-[13px] sm:grid-cols-2">
             <div className="flex items-baseline justify-between gap-3 border-b border-line pb-2">
@@ -358,61 +414,22 @@ function PlanningAssumptions() {
               </dd>
             </div>
           </dl>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border border-line bg-canvas/60 p-3.5">
-              <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink-900">
-                <Sparkles className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
-                Template generator
-              </p>
-              <p className="mt-1 text-xs leading-5 text-ink-600">
-                Always available offline. Builds predictable copy from the brief, channel and
-                planning assumptions. No API key needed.
-              </p>
-            </div>
-            <div className="rounded-lg border border-line bg-canvas/60 p-3.5">
-              <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink-900">
-                <Wand2 className="h-3.5 w-3.5 text-copper-600" aria-hidden="true" />
-                LLM generator
-              </p>
-              <p className="mt-1 text-xs leading-5 text-ink-600">
-                Optional. Enable with{' '}
-                <code className="rounded bg-white/70 px-1 py-0.5 font-mono text-[11px] text-ink-800">
-                  GENERATION_PROVIDER=llm
-                </code>
-                ,{' '}
-                <code className="rounded bg-white/70 px-1 py-0.5 font-mono text-[11px] text-ink-800">
-                  LLM_API_KEY
-                </code>{' '}
-                and{' '}
-                <code className="rounded bg-white/60 px-1 py-0.5 font-mono text-[11px] text-ink-800">
-                  LLM_MODEL
-                </code>
-                . Its output goes through the same validation and falls back to the template when
-                LLM_FALLBACK_TO_TEMPLATE is enabled.
-              </p>
-            </div>
-          </div>
         </div>
       </Card>
-    </div>
+    </section>
   );
 }
 
 function AdvisorPlanningNotice() {
   return (
-    <div className="space-y-4">
-      <div>
-        <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-ink-950">
-          Workspace settings
-        </h2>
-        <p className="mt-1 max-w-2xl text-[13px] leading-6 text-ink-600">
-          Planning assumptions and creative settings belong to Marketing accounts.
-        </p>
-      </div>
+    <section className="space-y-4">
+      <SectionHeading
+        title="Workspace settings"
+        description="Planning assumptions and creative settings belong to Marketing accounts."
+      />
 
       <Card className="overflow-hidden">
-        <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start">
+        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:p-6">
           <span
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-copper-50 text-copper-600"
             aria-hidden="true"
@@ -424,7 +441,7 @@ function AdvisorPlanningNotice() {
             <h3 className="mt-3 text-[16px] font-semibold tracking-[-0.01em] text-ink-950">
               Planning assumptions are for Marketing accounts
             </h3>
-            <p className="mt-1.5 text-[13px] leading-6 text-ink-600">
+            <p className="mt-1.5 max-w-xl text-[13px] leading-6 text-ink-600">
               Cost-per-registration rates, organic estimates and creative settings belong to the
               Marketing campaign workspace, so nothing extra is loaded on this page.
             </p>
@@ -437,19 +454,16 @@ function AdvisorPlanningNotice() {
             </Link>
           </div>
         </div>
+        <div className="flex items-start gap-3 border-t border-line bg-canvas/40 px-5 py-4 sm:px-6">
+          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-ink-500" aria-hidden="true" />
+          <p className="text-xs leading-5 text-ink-600">
+            <span className="font-semibold text-ink-900">Simulation-only workspace.</span> Launches
+            are recorded in EDMO 360 only. No ad platforms, CRM or email systems are connected, and
+            all estimates are planning figures, not guarantees.
+          </p>
+        </div>
       </Card>
-
-      <Card className="p-5">
-        <h3 className="flex items-center gap-2 text-[13.5px] font-semibold text-ink-950">
-          <Lock className="h-4 w-4 text-ink-500" aria-hidden="true" />
-          Simulation-only workspace
-        </h3>
-        <p className="mt-2 text-xs leading-5 text-ink-600">
-          Launches are recorded in EDMO 360 only. No ad platforms, CRM or email systems are
-          connected, and all estimates are planning figures, not guarantees.
-        </p>
-      </Card>
-    </div>
+    </section>
   );
 }
 
@@ -478,63 +492,65 @@ export function SettingsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <PageHeader
         title="Settings"
         description={
           isMarketing
-            ? 'Your account, workspace assumptions and creative settings.'
-            : 'Your account and what your role can access.'
+            ? 'Manage your account and see how EDMO 360 estimates campaign results.'
+            : 'Manage your account and see what your role can access.'
         }
       />
 
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
-        <div className="space-y-5">
-          <Card className="p-5">
-            <div className="flex items-start gap-3.5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[15px] font-semibold text-brand-800">
+      <section className="space-y-4">
+        <SectionHeading title="Account" description="Your profile and current session." />
+
+        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2">
+          <Card className="p-5 sm:p-6">
+            <div className="flex items-start gap-4">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[17px] font-semibold text-brand-800">
                 {initials(user.name)}
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className="truncate text-[16px] font-semibold tracking-[-0.01em] text-ink-950">
+                <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink-950">
                   {user.name}
-                </h2>
-                <p className="mt-0.5 truncate text-[13px] text-ink-600" title={user.email}>
+                </h3>
+                <p className="mt-0.5 break-all text-[13px] leading-5 text-ink-600">
                   {user.email}
                 </p>
+                <div className="mt-2">
+                  <Badge tone={isMarketing ? 'brand' : 'copper'}>{ROLE_LABELS[user.role]}</Badge>
+                </div>
               </div>
-              <Badge tone={isMarketing ? 'brand' : 'copper'}>{ROLE_LABELS[user.role]}</Badge>
             </div>
 
-            <dl className="mt-4 space-y-2.5 border-t border-line pt-4 text-[13px]">
-              <div className="flex items-center justify-between gap-3">
-                <dt className="text-ink-600">Account role</dt>
-                <dd className="font-medium text-ink-900">{ROLE_LABELS[user.role]}</dd>
+            <dl className="mt-5 grid grid-cols-1 gap-x-6 gap-y-3 border-t border-line pt-4 text-[13px] sm:grid-cols-2">
+              <div>
+                <dt className="text-xs text-ink-500">Member since</dt>
+                <dd className="mt-0.5 font-medium text-ink-900">
+                  {formatDateOnly(user.createdAt)}
+                </dd>
               </div>
-              <div className="flex items-center justify-between gap-3">
-                <dt className="text-ink-600">Member since</dt>
-                <dd className="text-ink-900">{formatDateOnly(user.createdAt)}</dd>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <dt className="text-ink-600">Session expires</dt>
-                <dd className="text-right text-xs text-ink-900">
+              <div>
+                <dt className="text-xs text-ink-500">Session expires</dt>
+                <dd className="mt-0.5 font-medium text-ink-900 tabular-nums">
                   {formatDateTime(session.expiresAt)}
                 </dd>
               </div>
             </dl>
           </Card>
 
-          <Card className="p-5">
-            <h2 className="flex items-center gap-2 text-[14px] font-semibold text-ink-950">
+          <Card className="flex flex-col p-5 sm:p-6">
+            <h3 className="flex items-center gap-2 text-[15px] font-semibold text-ink-950">
               <ShieldCheck className="h-4 w-4 text-ink-500" aria-hidden="true" />
               Session &amp; access
-            </h2>
+            </h3>
             <p className="mt-2 text-[13px] leading-6 text-ink-600">
               {isMarketing
                 ? 'You can plan campaigns, approve creative, run simulated launches and read the activity log.'
                 : 'You can review the overview and manage your profile. Campaign tools are restricted to Marketing accounts.'}
             </p>
-            <ul className="mt-3 space-y-2 text-xs leading-5 text-ink-600">
+            <ul className="mt-3 space-y-2 text-[13px] leading-5 text-ink-600">
               <li className="flex items-start gap-2">
                 <span
                   className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600"
@@ -557,24 +573,24 @@ export function SettingsPage() {
                 Signing out ends this session right away.
               </li>
             </ul>
-            <Button
-              variant="secondary"
-              className="mt-4 w-full"
-              onClick={handleLogout}
-              loading={logout.isPending}
-              icon={
-                !logout.isPending ? <LogOut className="h-4 w-4" aria-hidden="true" /> : undefined
-              }
-            >
-              {logout.isPending ? 'Signing out…' : 'Sign out'}
-            </Button>
+            <div className="mt-auto pt-5">
+              <Button
+                variant="secondary"
+                className="w-full"
+                onClick={handleLogout}
+                loading={logout.isPending}
+                icon={
+                  !logout.isPending ? <LogOut className="h-4 w-4" aria-hidden="true" /> : undefined
+                }
+              >
+                {logout.isPending ? 'Signing out…' : 'Sign out'}
+              </Button>
+            </div>
           </Card>
         </div>
+      </section>
 
-        <div className="min-w-0">
-          {isMarketing ? <PlanningAssumptions /> : <AdvisorPlanningNotice />}
-        </div>
-      </div>
+      {isMarketing ? <PlanningAssumptions /> : <AdvisorPlanningNotice />}
     </div>
   );
 }

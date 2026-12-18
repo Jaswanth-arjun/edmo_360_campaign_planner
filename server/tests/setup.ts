@@ -1,6 +1,7 @@
 // Runs before any test file imports application modules, so configuration is
 // resolved against the isolated test environment and database.
 process.env.NODE_ENV = 'test';
+process.env.PORT = '4000';
 process.env.DATABASE_URL = 'file:./test.db';
 process.env.GENERATION_PROVIDER = 'template';
 process.env.COOKIE_SECURE = 'false';
