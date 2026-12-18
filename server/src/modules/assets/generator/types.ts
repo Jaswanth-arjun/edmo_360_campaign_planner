@@ -67,6 +67,7 @@ export interface GeneratorConfig {
   llmApiKey: string;
   llmModel: string;
   llmBaseUrl: string;
+  llmTimeoutMs?: number;
   fallbackToTemplate: boolean;
 }
 

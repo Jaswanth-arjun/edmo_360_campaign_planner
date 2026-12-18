@@ -196,6 +196,7 @@ Server (`server/.env`, see `server/.env.example`):
 | `CLIENT_DIST_PATH` | `../client/dist` | Override the SPA build location. |
 | `GENERATION_PROVIDER` | `template` | `template` or `llm`. |
 | `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL` | empty / OpenAI | Only used when provider is `llm`. |
+| `LLM_TIMEOUT_MS` | `60000` | Per-request timeout for the LLM provider. Raise it for slow reasoning models. |
 | `LLM_FALLBACK_TO_TEMPLATE` | `true` | Fall back to the offline generator on LLM errors. |
 | `CPR_*_CENTS`, `ORGANIC_*` | see `.env.example` | Optional planning-assumption overrides. |
 
@@ -259,7 +260,7 @@ interface TextGenerator {
 ```
 
 - **`TemplateGenerator`** (mandatory, default) — fully offline and deterministic. Builds copy from the brief, channel and planning assumptions. No API key, no network.
-- **`LLMGenerator`** (optional) — any OpenAI-compatible chat-completions endpoint, enabled with `GENERATION_PROVIDER=llm` + `LLM_API_KEY` + `LLM_MODEL`. Its output is parsed into the same content shapes and validated by the same engine; failures fall back to the template generator when `LLM_FALLBACK_TO_TEMPLATE=true`.
+- **`LLMGenerator`** (optional) — any OpenAI-compatible chat-completions endpoint, enabled with `GENERATION_PROVIDER=llm` + `LLM_API_KEY` + `LLM_MODEL`. Its output is parsed into the same content shapes and validated by the same engine. Transient provider errors (network, 429, 5xx) are retried up to 3 times; if it still fails, it falls back to the template generator when `LLM_FALLBACK_TO_TEMPLATE=true`. Example: Google Gemini with `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai` and `LLM_MODEL=gemini-2.5-flash`.
 - No API keys are committed. `GET /api/planning/assumptions` reports which provider is configured and whether the LLM is ready, and Settings surfaces that status.
 
 ---
@@ -278,9 +279,9 @@ interface TextGenerator {
 
 | Suite | Files | Tests | Focus |
 | --- | --- | --- | --- |
-| Server (`server/tests`) | 7 | **69** | validation engine, planning maths, generator providers, auth/RBAC, full workflow, assets, launch |
+| Server (`server/tests`) | 7 | **70** | validation engine, planning maths, generator providers, auth/RBAC, full workflow, assets, launch |
 | Client (`client/src`) | 4 | **15** | formatting, asset content normalisers, brief form validation, Google ad editor limits |
-| **Total** | **11** | **84** | |
+| **Total** | **11** | **85** | |
 
 Server suites run against an isolated `server/prisma/test.db` recreated in `globalSetup`; the dev database is never touched.
 

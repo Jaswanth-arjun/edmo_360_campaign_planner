@@ -49,6 +49,7 @@ export const env = {
     llmApiKey: process.env.LLM_API_KEY ?? '',
     llmModel: process.env.LLM_MODEL ?? '',
     llmBaseUrl: process.env.LLM_BASE_URL || 'https://api.openai.com/v1',
+    llmTimeoutMs: intFromEnv('LLM_TIMEOUT_MS', 60_000),
     fallbackToTemplate: boolFromEnv('LLM_FALLBACK_TO_TEMPLATE', true),
   },
   loginRateLimit: {

@@ -12,6 +12,7 @@ export const contentGeneratorService = new ContentGeneratorService({
   llmApiKey: env.generation.llmApiKey,
   llmModel: env.generation.llmModel,
   llmBaseUrl: env.generation.llmBaseUrl,
+  llmTimeoutMs: env.generation.llmTimeoutMs,
   fallbackToTemplate: env.generation.fallbackToTemplate,
 });
 

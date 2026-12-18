@@ -40,6 +40,7 @@ export class ContentGeneratorService {
             apiKey: config.llmApiKey,
             model: config.llmModel,
             baseUrl: config.llmBaseUrl,
+            timeoutMs: config.llmTimeoutMs,
           })
         : null;
   }
@@ -106,21 +107,31 @@ export class ContentGeneratorService {
       return templateCall();
     }
 
-    try {
-      const result = await llmCall();
-      const validation = validateAssetContent(type, channel, result.content);
-      if (!validation.passed) {
-        const firstError = validation.errors[0]?.message ?? 'content failed validation';
-        throw new LlmGenerationError(`LLM output failed validation: ${firstError}`);
+    // Transient provider failures (503 high demand, 429, dropped connections)
+    // are retried before falling back to the offline generator.
+    const maxAttempts = 3;
+    const retryDelayMs = 800;
+    let lastReason = 'Unknown LLM error';
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      try {
+        const result = await llmCall();
+        const validation = validateAssetContent(type, channel, result.content);
+        if (!validation.passed) {
+          const firstError = validation.errors[0]?.message ?? 'content failed validation';
+          throw new LlmGenerationError(`LLM output failed validation: ${firstError}`);
+        }
+        return { ...result, model: result.model ?? this.config.llmModel };
+      } catch (error) {
+        lastReason = error instanceof Error ? error.message : 'Unknown LLM error';
+        const retryable = error instanceof LlmGenerationError && error.retryable;
+        if (!retryable || attempt === maxAttempts) break;
+        await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
       }
-      return { ...result, model: result.model ?? this.config.llmModel };
-    } catch (error) {
-      const reason = error instanceof Error ? error.message : 'Unknown LLM error';
-      if (!this.config.fallbackToTemplate) {
-        throw new GenerationUnavailableError(reason);
-      }
-      const fallback = await templateCall();
-      return { ...fallback, fallbackReason: reason };
     }
+    if (!this.config.fallbackToTemplate) {
+      throw new GenerationUnavailableError(lastReason);
+    }
+    const fallback = await templateCall();
+    return { ...fallback, fallbackReason: lastReason };
   }
 }

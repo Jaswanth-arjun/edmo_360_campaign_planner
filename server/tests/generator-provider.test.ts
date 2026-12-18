@@ -117,6 +117,22 @@ describe('generation provider abstraction', () => {
     expect(serialized).not.toContain('guaranteed job');
   });
 
+  it('retries transient provider errors (503 high demand) and succeeds on a later attempt', async () => {
+    const fetchSpy = vi
+      .fn()
+      .mockResolvedValueOnce(
+        llmResponse({ error: { code: 503, message: 'This model is currently busy.' } }, 503),
+      )
+      .mockResolvedValueOnce(llmResponse(validMetaCopy));
+    vi.stubGlobal('fetch', fetchSpy);
+    const service = new ContentGeneratorService(llmConfig());
+    const outcome = await service.generateAdCopy(brief, 'META_ADS');
+
+    expect(outcome.source).toBe('LLM');
+    expect(outcome.content).toEqual(validMetaCopy);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
   it('falls back to the template when the LLM request fails or returns malformed JSON', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('connect ECONNREFUSED')));
     const networkService = new ContentGeneratorService(llmConfig());

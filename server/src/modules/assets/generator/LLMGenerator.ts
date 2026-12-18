@@ -16,9 +16,13 @@ import type {
 } from './types';
 
 export class LlmGenerationError extends Error {
-  constructor(message: string) {
+  /** True for transient failures (network errors, 429, 5xx) that are worth retrying. */
+  readonly retryable: boolean;
+
+  constructor(message: string, retryable = false) {
     super(message);
     this.name = 'LlmGenerationError';
+    this.retryable = retryable;
   }
 }
 
@@ -136,18 +140,21 @@ export class LLMGenerator implements TextGenerator {
             { role: 'user', content: userPrompt },
           ],
         }),
-        signal: AbortSignal.timeout(this.config.timeoutMs ?? 20_000),
+        signal: AbortSignal.timeout(this.config.timeoutMs ?? 60_000),
       });
     } catch (error) {
       throw new LlmGenerationError(
         `Could not reach the LLM provider: ${error instanceof Error ? error.message : 'network error'}`,
+        true,
       );
     }
 
     if (!response.ok) {
       const bodyText = await response.text().catch(() => '');
+      const retryable = response.status === 429 || response.status >= 500;
       throw new LlmGenerationError(
         `LLM provider returned HTTP ${response.status}${bodyText ? `: ${bodyText.slice(0, 180)}` : ''}`,
+        retryable,
       );
     }
 
