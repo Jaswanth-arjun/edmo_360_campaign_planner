@@ -318,6 +318,18 @@ Config files are committed, but **no deployment has been performed** and no live
 
 Build the client and run the API with `SERVE_CLIENT=true` (it serves `client/dist` with SPA fallback). Useful for Railway or any host with a persistent volume; set `DATABASE_URL` to a path on that volume.
 
+### 3. AWS App Runner / Docker (single-origin prototype)
+
+`apprunner.yaml` and `Dockerfile` run the API + built React SPA from a single origin on port `8080`, automatically applying Prisma migrations and seeding the demo users on startup.
+
+1. Open **AWS Console → App Runner → Create service**.
+2. Choose **Source code repository → GitHub**, connect `Jaswanth-arjun/edmo_360_campaign_planner` (`main` branch).
+3. Under **Build settings**, choose **Use a configuration file** (uses `apprunner.yaml`).
+4. Set Health check protocol to **HTTP** on path `/api/health` (port `8080`).
+5. Create & deploy. Once App Runner gives you the default domain (e.g. `https://<id>.<region>.awsapprunner.com`), add environment variable `CORS_ORIGIN=https://<id>.<region>.awsapprunner.com` in **Configuration → Environment variables** and redeploy so browser `POST` requests are accepted.
+
+> **Note:** App Runner's local `/tmp/edmo-data/edmo.db` is ephemeral across container replacements (ideal for a prototype/demo). For persistent storage on AWS, run the `Dockerfile` on **EC2 / ECS** with an EBS/EFS volume mounted at `/var/data` (`DATABASE_URL=file:/var/data/edmo.db`).
+
 ---
 
 ## Engineering decisions
